@@ -1,62 +1,87 @@
-# 05 · Agent 自我迭代理论、ACE Playbook 与飞轮演进
+# 05 · Agent 自我迭代理论、ACE Playbook 与技术跟踪
 
-> 版本：v3.0 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
-> 理论基座：[ACE: Agentic Context Engineering (ICLR 2026, arXiv:2510.04618)](https://arxiv.org/abs/2510.04618)、[Darwin Gödel Machine (arXiv:2505.22954)](https://arxiv.org/abs/2505.22954)、[ADAS (arXiv:2408.08435)](https://arxiv.org/abs/2408.08435)、[Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366)、[Agentic Flywheel](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)。
+> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
+> 阅读收益（人）：理解 AI Agent 自我改进的前沿学术范式（Reflexion / ACE / DGM），掌握如何防止经验库坍塌，并建立跟随技术前沿持续进化框架的方法。
+> 理论基座：[ACE (ICLR 2026, arXiv:2510.04618)](https://arxiv.org/abs/2510.04618)、[Darwin Gödel Machine (arXiv:2505.22954)](https://arxiv.org/abs/2505.22954)、[ADAS (arXiv:2408.08435)](https://arxiv.org/abs/2408.08435)、[Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366)、[Agentic Flywheel](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)。
 
 ---
 
-## 1. 三尺度 Agent 迭代体系总览
+## 1. 三尺度 Agent 自我迭代体系
 
 优秀的 Harness 不是静态说明书，而是横跨三个时间尺度的**自演进闭环**：
 
-| 尺度 | 理论模型 | 作用对象 | 演进节奏 | 核心防退化机制 |
+| 尺度 | 理论模型 | 演进对象 | 节奏 | 核心防退化机制 |
 |---|---|---|---|---|
 | **微观（任务内）** | **Reflexion** | 单次失败的试错诊断 | 秒 ~ 分钟 | 3 行结构化反思 + 连续 2 次失败即停 |
-| **中观（跨任务）** | **ACE Playbook** | 跨会话策略与踩坑规则库 | 小时 ~ 天 | 禁止整文件重写；采用原子 Delta 合并 + `helpful/harmful` 计数 |
+| **中观（跨任务）** | **ACE Playbook** | 跨会话经验与避坑规则库 | 小时 ~ 天 | 禁止整文件重写；采用原子 Delta 合并 + `helpful/harmful` 投票 |
 | **宏观（系统级）** | **DGM + Flywheel** | Harness 工具、门禁与规范自身 | 周 ~ 里程碑 | 父子谱系档案 + 沙箱基准非退化门禁 + 评分分级准入 |
 
 ---
 
 ## 2. ACE 防坍塌增量演进（彻底替代「全文重写」）
 
-依据 [ACE (arXiv:2510.04618)](https://arxiv.org/abs/2510.04618) 的关键实证：让 LLM 反复「重新总结/整体重写」规则或记忆文件，会引发两大退化——**简洁偏见（Brevity Bias，丢失关键边界细节）**与**上下文坍塌（Context Collapse，细节随轮次骤然蒸发）**。
+[ACE (ICLR 2026, arXiv:2510.04618)](https://arxiv.org/abs/2510.04618) 揭示了一个普遍却致命的工程陷阱：当我们让 LLM 定期「总结并重写」一份不断变长的经验/规则文件时，模型会表现出两种系统性退化：
+1. **简洁偏见（Brevity Bias）**：模型本能追求文字简练，把原本包含关键条件、报错关键字与修复命令的经验压缩成空洞的一句话（丢失可操作性）；
+2. **上下文坍塌（Context Collapse）**：经过多轮整体重写后，旧条目在某一次重构中被静默抹除或合并失真，信息总量陡降。
 
-本体系采用 ACE 三角色分离 + 确定性合并（本仓原型见 [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs)）：
+### ACE 三角色分离 + 确定性 Curator（本仓已内置原型）
 
-1. **Generator（执行者）**：在真实任务中运用 Playbook，产生执行轨迹与自然反馈（测试通过/报错/人工纠正）。
-2. **Reflector（反思者）**：从成功与失败轨迹中提炼**原子级经验 Delta**（一条只解决一个具体场景），并标记既有条目本次是 `helpful` 还是 `harmful`。
-3. **Curator（策展者，确定性程序执行）**：
-   - **禁止 LLM 全文覆盖重写 Playbook**；
-   - 仅执行结构化 **ADD / VOTE / DEDUP / RETIRE** 增量操作：新条目分配唯一递增 ID（`PB-NNN`），同主题自动合并去重并累加投票；
-   - **淘汰依据**：当某条目长期 `harmful > helpful` 或已被计算型传感器接管时，迁移至只读归档而非直接蒸发抹除。
+```text
+Generator（真实任务运行与踩坑）
+   ↓ 产生执行轨迹与成败反馈
+Reflector（提炼原子经验 Delta + 对既有条目投 helpful / harmful 票）
+   ↓ 输出结构化 JSON 增量，禁止触碰整个 Playbook 原文
+Curator（确定性脚本 scripts/playbook-curate.mjs，无 LLM 介入）
+   └─ 执行 ADD（分配递增 PB-NNN）/ DEDUP（同症合并）/ VOTE / RETIRE（负分或已传感器化条目迁入 retired[]）
+```
+
+**常用命令示例**（完整单测见 [scripts/playbook-curate.test.mjs](scripts/playbook-curate.test.mjs)）：
+
+```bash
+# 按领域增量合入并生成可读 Markdown 视图
+node scripts/playbook-curate.mjs --playbook playbook.json --delta delta.json --write --markdown docs/playbook.md
+
+# 运行时按领域精准检索 Top-5 高分经验（替代全量读入）
+node scripts/playbook-curate.mjs --query playbook.json --domain api --top 5
+```
 
 ---
 
 ## 3. DGM 演化档案与 Agentic Flywheel
 
-借鉴 [Darwin Gödel Machine (arXiv:2505.22954)](https://arxiv.org/abs/2505.22954) 与 [Kief Morris Agentic Flywheel](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)：
+[Darwin Gödel Machine (arXiv:2505.22954)](https://arxiv.org/abs/2505.22954) 证明：只保留单一最新版本的贪心改进容易陷入局部最优甚至破坏原有能力；维护带有父子谱系的 **进化档案（Stepping Stones）** 并在沙箱基准上做经验验证，才能持续解锁更高能力（SWE-bench 从 20% 提升至 50%）。
 
-1. **谱系档案与踏脚石（Stepping Stones）**：对 Harness 自身（脚本、提示词、模板、规则）的每次重大迭代保留父子版本与实验记录（ADR 或档案分支），避免单线贪心覆盖导致局部最优或能力退化。
-2. **沙箱非退化门禁（Non-Regression Gate）**：任何由 Agent 生成的 Harness 改进，必须先在隔离环境通过历史回归与反例集（证明「修好了目标缺陷，且既有正确能力零退化」），才允许合并进主干。
-3. **Flywheel 评分分级准入**：Agent 基于传感器历史遥测自动生成改进提案后，按 `(风险 × 成本 × 收益)` 评估：
-   - **低风险确定性增量**（补反例测试、精确化某条 Lint 报错提示）→ 跑通门禁即可进 PR；
-   - **中/高风险结构变更**（修改权威红线、调整架构边界、引入新工具依赖）→ 必须由人类 **On the Loop** 审阅签核。
+结合 [Kief Morris Agentic Flywheel](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)，系统级演进遵循四条纪律：
+1. **谱系可追溯**：对核心 Harness、门禁或规范架构做重大调整时，记录父子演进脉络与迁移对照（如 ADR 与 `CHANGELOG.md` 迁移表），保留可回退基线。
+2. **沙箱非退化门禁**：任何由 Agent 生成的规范、提示词或脚本改动，合入前必须通过**既有回归与反例集**（证明新能力生效且原有正确能力零退化）。
+3. **评分分级准入**：Agent 依据传感器遥测生成的改进提案，按 `(风险 × 成本 × 收益)` 评估：
+   - **低风险确定性增量**（补一条反例测试、细化 Lint 报错提示）→ 门禁全绿即可进 PR；
+   - **中/高风险结构变更**（修改权威不变量、调整架构边界、引入新工具链）→ 必须由人类 **On the Loop** 审阅批准。
 
 ---
 
-## 4. 触发标准与免疫升级链（T-1~T-8 & F-1~F-5）
+## 4. 触发标准、免疫升级链与规则减法
 
 ### 4.1 双轨采集触发（当次任务内完成，只收实证）
 
 - **技术/事实踩坑（T-1~T-8）**：`T-1` 返工（以为 A 实为 B）；`T-2` 回滚出错；`T-3` 文档被实测证伪；`T-4` 双源口径推翻；`T-5` 工具/沙箱副作用；`T-6` 重复排障第 2 次；`T-7` 定位超阈值耗时；`T-8` 规范外新根因。
 - **规范摩擦信号（F-1~F-5）**：`F-1` 人类连续 2 次纠正同类问题；`F-2` Agent 在同处反复停下提问；`F-3` 文本规则被连续无视 >2 次；`F-4` 校验器误报过高；`F-5` 跨任务重复出现的手工步骤。
 
-### 4.2 免疫升级优先顺序（从高杠杆到低杠杆）
+### 4.2 五级免疫升级优先顺序
 
-命中触发后，按以下优先级分流（禁止把所有教训全塞进 `AGENTS.md`）：
+1. **首选 · 计算型传感器**：能否变成会失败的 Linter、结构测试、契约检查或反例单测？能则立即工具化。
+2. **次选 · 规则做减法（Pruning）**：已被工具接管、误报过高或无益的条款，标 `DEPRECATED` 一周期后移除。
+3. **第三 · 按需 Skill / 模板**：把高频多步骤流程封装为按需加载 Skill，避免占用常驻上下文。
+4. **第四 · ACE Playbook Delta**：以原子条目增量入库（活跃上限 **≤40 条**，超限按评分与传感器覆盖情况退役至归档区）。
+5. **最后 · 升级 `AGENTS.md`**：仅高危、无法自动化且须每次会话拦截时写入一行硬约束，并同步精简等量旧行（守住 ≤120 行）。
 
-1. **首选 · 计算型传感器**：能否变成会失败的 Linter、结构测试、契约检查或反例单测？能则立即工具化并接入门禁。
-2. **次选 · 规则做减法（Pruning）**：若旧条款已被工具接管、误报频繁或经评估无益，标 `DEPRECATED` 一周期后移除。
-3. **第三 · 按需 Skill / 模板**：把高频多步骤流程封装为按需加载 Skill，避免污染常驻上下文。
-4. **第四 · ACE Playbook Delta**：以原子条目（现象/根因/最小修正/验证命令/自动兜底状态/`helpful` 计数）增量入库；活跃上限 **≤40 条**，超限按评分与传感器覆盖情况退役至 `docs/90-archive/`。
-5. **最后 · 升级 `AGENTS.md`**：仅当高危、无法自动化且须每次会话拦截时，写入一行硬约束，并**同步精简等量低价值旧行**（守住 ≤120 行）。
+---
+
+## 5. 技术前沿跟踪与框架持续进化
+
+为了让人类学习者紧跟前沿技术进步，也让 Agent 能持续迭代本框架自身，每当出现新论文或一线团队工程实践时，执行四步评估（模板见 [90-reference-and-templates.md](90-reference-and-templates.md) 附录 A6）：
+
+1. **一手核实**：直接读取论文原文或官方工程博客（拒绝二手转述与营销号口径），记录实验边界与样本条件；
+2. **冲突/缺口比对**：对照本体系现行规则——是补充空白（如 ACE 补齐了防坍塌）、推翻旧假设（如 `arXiv:2602.11988` 推翻百科式 `AGENTS.md`），还是仅适用于特定模型/规模；
+3. **小范围反例验证**：先在局部规范或测试脚本中验证收益与成本，不盲目全盘照搬；
+4. **升版与沉淀**：按 SemVer 升版，同步 `CHANGELOG.md` 与文献索引表，让最新实践沉淀为全团队可复用的固定资产。

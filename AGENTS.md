@@ -1,12 +1,12 @@
 # AGENTS.md
 
-> 规范版本：v3.0 ｜ 更新：2026-12-02 ｜ 门禁：`node scripts/spec-check.mjs`
-> 定位：本仓库为**规范与可执行 Harness 工具仓（Agent-Harness）**；本文件仅记录非显性硬约束与命令契约（[01-harness-architecture.md](01-harness-architecture.md) §3.1）。
+> 规范版本：v3.1 ｜ 更新：2026-12-02 ｜ 门禁：`node scripts/spec-check.mjs`
+> 定位：本仓库为**规范与可执行 Harness 工具仓（Agent-Harness）**；兼顾人类深度学习与 Agent 高效执行（[README.md](README.md)），本文件仅记录 Agent 运行所需的非显性硬约束。
 
 ## 1. 权威顺序与阅读预算
 
 - **裁决顺序**：用户本轮指令 > 本文件 > `spec-check` 门禁 > `01~05` 规范分册 > `90-reference-and-templates.md` > `2026-11-13-initial-research-notes.md`（历史快照默认不读）。
-- **预算**：单任务主题文档 ≤3 份；修改文件前必须先读原文。
+- **预算**：单任务主题文档 ≤3 份；修改文件前必须先读原文；编写 `01~05` 正文时须兼顾「人类可读（原理解析+正反例）」与「Agent 可执行（清晰判据）」，且单篇严格 ≤300 行。
 
 ## 2. 校验与工具命令（三态退出码）
 
@@ -30,7 +30,7 @@
 ## 4. 机器可读契约
 
 ```yaml
-spec_version: "3.0"
+spec_version: "3.1"
 exit_codes: { 0: VERIFIED, 1: FAILED, 3: SKIPPED }
 limits:
   agents_md_warn_lines: 120

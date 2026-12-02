@@ -1,6 +1,6 @@
 # 90 · 轻量模板集、演进映射与前沿文献出处
 
-> 版本：v3.0 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
+> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
 > 用途：按需复制模板、查询 v1/v2→v3 结构迁移映射、追溯前沿论文与工程一手文献（非每次会话必读）。
 
 ---
@@ -11,7 +11,7 @@
 
 ```markdown
 # AGENTS.md
-> 规范基线：Agent-Harness v3.0 ｜ 更新：YYYY-MM-DD ｜ 门禁：`<check-cmd>`
+> 规范基线：Agent-Harness v3.1 ｜ 更新：YYYY-MM-DD ｜ 门禁：`<check-cmd>`
 
 ## 1. 权威顺序与阅读预算
 - 用户指令 > 本文件 > 独立契约与门禁 > docs/ > Playbook > 归档（默认不读）。
@@ -72,26 +72,33 @@
 }
 ```
 
-### A5 需求基线与 Go/No-Go 发布卡（M/H 级使用）
+### A5 需求基线、Go/No-Go 卡与 Reflexion/Flywheel 卡片
 
 - **提案/需求卡**：`ID / DRI / 业务验收人 / Goals / Non-Goals / 成功与失败场景 / 独立验收判据 / 影响面(API·DB·权限·隐私·运维·文档)`。
 - **Go/No-Go 卡**：`DRI与发布Owner / 源提交与制品校验值 / 迁移与回滚演练证据 / SLI告警与值班人 / 批准豁免(含到期日) / 决策(GO|NO-GO)`。
-
-### A6 Reflexion 3 行诊断反思卡 & Flywheel 提案卡
-
-- **任务内反思**：`失效点（假设 vs 实测）｜ 排除的根因 ｜ 下一轮单变量修正（第 N/2 次）`。
+- **Reflexion 反思卡**：`失效点（假设 vs 实测）｜ 排除的根因 ｜ 下一轮单变量修正（第 N/2 次）`。
 - **Flywheel 提案**：`触发来源(PIT/F-1~F-5/传感器遥测) ｜ 分流层级(传感器/减法/Skill/Playbook/AGENTS) ｜ 风险×成本×收益评分 ｜ 反例验证命令`。
+
+### A6 前沿技术与论文评估卡（Tech Radar Eval）
+
+```markdown
+# 前沿技术评估：<论文/项目/文章标题>
+- 一手来源与日期：<URL> ｜ 核实状态：已阅读一手原文 / 仅摘要
+- 核心结论与实证边界：<实验条件、模型、样本规模与局限>
+- 对本体系的影响：[ ] 推翻旧假设 [ ] 填补盲区 [ ] 仅特定场景参考 [ ] 暂不采纳
+- 拟改造位置与反例验证：<对应 01~05 章节或 scripts/，改前改后可验证差异>
+```
 
 ---
 
-## 附录 B：版本结构迁移映射（v1.x / v2.0 → v3.0）
+## 附录 B：版本结构迁移映射（v1.x / v2.0 → v3.1）
 
-| 旧文件 | v3.0 落位 | 演进摘要 |
+| 旧文件 | v3.1 落位 | 演进摘要 |
 |---|---|---|
-| `01-core-spec.md`（v1） | [01-harness-architecture.md](01-harness-architecture.md) + [02-context-and-repo-design.md](02-context-and-repo-design.md) + [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | 彻底拆解 673 行巨石文档，升级为控制论架构与可运行脚本体系 |
+| `01-core-spec.md`（v1） | [01-harness-architecture.md](01-harness-architecture.md) + [02-context-and-repo-design.md](02-context-and-repo-design.md) + [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | 拆解 673 行巨石文档，升级为控制论架构与可运行脚本体系 |
 | `02-agent-workflow.md`（v1） | [03-execution-and-verification.md](03-execution-and-verification.md) | 融合微循环、Reflexion 自省内环、独立行为验收与安全底线 |
 | `03-project-delivery.md` + `04-delivery-and-evolution.md`（v2） | [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) | 聚焦交付治理、棘轮与可审计豁免、传感器遥测与 GC 巡检 |
-| `05-pitfalls-and-knowledge-loop.md`（v2） | [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) + [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | 升级为三尺度自演进体系（Reflexion / ACE / DGM + 确定性 Curator） |
+| `05-pitfalls-and-knowledge-loop.md`（v2） | [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) + [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | 升级为三尺度自演进体系（Reflexion/ACE/DGM）与技术前沿评估闭环 |
 
 ---
 
@@ -99,22 +106,23 @@
 
 ### 前沿学术论文（均已核实摘要与方法论）
 
-- **ACE: Agentic Context Engineering (ICLR 2026, arXiv:2510.04618)**：https://arxiv.org/abs/2510.04618 （揭示 Brevity Bias 与 Context Collapse；提出 Generator/Reflector/Curator 结构化 Delta Playbook）
-- **Darwin Gödel Machine (arXiv:2505.22954v3, 2026)**：https://arxiv.org/abs/2505.22954 （开放式 Agent 代码自修改、谱系档案 Stepping Stones 与沙箱基准验证）
-- **ADAS: Automated Design of Agentic Systems (arXiv:2408.08435, 2025)**：https://arxiv.org/abs/2408.08435 （Meta Agent Search 在代码空间自动探索更优 Agent 设计）
-- **Evaluating AGENTS.md (ETH Zurich / LogicStar, arXiv:2602.11988v3, 2026)**：https://arxiv.org/abs/2602.11988 （仓库概览对成功无益反增 >20% 成本；仅非显性约束有效）
-- **Plan-and-Act (ICML 2025, arXiv:2503.09572)**：https://arxiv.org/abs/2503.09572 （长周期任务高层 Planner 与底层 Executor 分离）
-- **SWE-agent: Agent-Computer Interfaces (arXiv:2405.15793, 2024)**：https://arxiv.org/abs/2405.15793 （ACI 设计直接决定 Agent 代码修复能力）
-- **Reflexion (arXiv:2303.11366, 2023)**：https://arxiv.org/abs/2303.11366 （基于外部反馈的口头强化反思与情景记忆缓冲区）
+- **ACE: Agentic Context Engineering (ICLR 2026, arXiv:2510.04618)**：https://arxiv.org/abs/2510.04618
+- **Darwin Gödel Machine (arXiv:2505.22954v3, 2026)**：https://arxiv.org/abs/2505.22954
+- **ADAS: Automated Design of Agentic Systems (arXiv:2408.08435, 2025)**：https://arxiv.org/abs/2408.08435
+- **Evaluating AGENTS.md (ETH Zurich / LogicStar, arXiv:2602.11988v3, 2026)**：https://arxiv.org/abs/2602.11988
+- **Plan-and-Act (ICML 2025, arXiv:2503.09572)**：https://arxiv.org/abs/2503.09572
+- **SWE-agent: Agent-Computer Interfaces (arXiv:2405.15793, 2024)**：https://arxiv.org/abs/2405.15793
+- **Reflexion (arXiv:2303.11366, 2023)**：https://arxiv.org/abs/2303.11366
 
 ### 一线工程团队与开源规范来源
 
 - **Birgitta Böckeler — Harness engineering for coding agent users (2026-04)**：https://martinfowler.com/articles/harness-engineering.html
-- **Birgitta Böckeler — Maintainability sensors for coding agents (2026-05)**：https://martinfowler.com/articles/sensors-for-coding-agents.html （依赖规则、AI 模块化审计、变异测试、棘轮豁免、可查询 CLI 与传感器遥测）
-- **Kief Morris — Humans and Agents in Software Engineering Loops (2026-03)**：https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html （Why/How 双环、Human ON the Loop 与 Agentic Flywheel）
-- **Naresh Jain — Are Harnesses Worth the Cost? (2026-10)**：https://martinfowler.com/articles/are-harnesses-worth-the-cost.html （Frontier vs Cost-Optimized 成本模型与独立外环评估）
+- **Birgitta Böckeler — Maintainability sensors for coding agents (2026-05)**：https://martinfowler.com/articles/sensors-for-coding-agents.html
+- **Kief Morris — Humans and Agents in Software Engineering Loops (2026-03)**：https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html
+- **Naresh Jain — Are Harnesses Worth the Cost? (2026-10)**：https://martinfowler.com/articles/are-harnesses-worth-the-cost.html
 - **Anthropic — Effective harnesses for long-running agents**：https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
 - **Anthropic — Effective context engineering for AI agents**：https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+- **Anthropic — Building effective agents**：https://www.anthropic.com/research/building-effective-agents
 - **OpenAI — Harness engineering (2026-02)**：https://openai.com/index/harness-engineering/
 - **AGENTS.md (AAIF)**：https://agents.md/ ｜ **Keep a Changelog v1.1.0**：https://keepachangelog.com/en/1.1.0/ ｜ **Diátaxis**：https://diataxis.fr/ ｜ **ADR**：https://adr.github.io/
 - **本地五项目初始调研底稿**：[2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md)（只读快照，含 `[P1-FC]`、`[P2-ERP-R]`、`[P3-haydn]`、`[P4-QX]`、`[P5-ERP-S]` 原始实证）。

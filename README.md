@@ -1,133 +1,51 @@
-# AGENT 项目规范体系 · 总索引
+# Agent-Harness · 自演进控制论 AI Agent Harness 体系
 
-> 版本：v1.3 ｜ 更新：2026-11-13 ｜ 维护：见 §5 维护规则
-> 本目录是一套「给 AI Agent 与人类协作的标准作业体系」，可直接用于新项目，也可裁剪后接入存量项目。
+> 版本：v3.0 ｜ 更新：2026-12-02 ｜ Agent 协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md)
 
----
-
-## 1. 这是什么 / 怎么用
-
-本体系解决 AI Agent 参与开发时的四类失效：**上下文错乱、幻觉、过度自信、知识流失**。
-初版基于本地五项目与 Agent 领域开源调研；v1.2 新增的项目推进治理条款基于单独核实的开源原文，入口见 [03-project-delivery.md 末尾](03-project-delivery.md) 和 [90-reference-and-templates.md 附录 D](90-reference-and-templates.md)。v1.3 起全部文档按 [§1.3 文档命名规范](01-core-spec.md) 命名：序号 + 小写 ASCII kebab-case。
-
-**按你的角色选入口**：
-
-| 你是 | 先读 | 用途 |
-|---|---|---|
-| 第一次接触本项目 | 本文件 §2 阅读路径 | 搞清有什么、从哪开始 |
-| 要给新项目立规范 | [`90-reference-and-templates.md`](90-reference-and-templates.md) 附录 A1 | 直接复制 AGENTS.md 骨架 |
-| 要给存量项目补规范 | [`01-core-spec.md`](01-core-spec.md) §10 | 三层渐进迁移法 |
-| Agent 接到具体任务 | [`02-agent-workflow.md`](02-agent-workflow.md) | SOP 全流程 |
-| 遇到上下文/幻觉/自信问题 | `01-core-spec.md` §4 / §5 / §6 | 对应机制 |
-| 要沉淀踩坑、归档文档 | `01-core-spec.md` §7 / §8 / §9 | 制度与模板 |
-| 要管分支、版本、安全 | [`02-agent-workflow.md`](02-agent-workflow.md) §3.11~§3.13 | 分支治理 + 变更安全 |
-| 推进大功能/需求变更/发布 | [`03-project-delivery.md`](03-project-delivery.md) | 责任人、阶段门、用户验收、运维就绪 |
+一套融合 **控制论双环（Human ON the Loop）**、**上下文经济学** 与 **三尺度 Agent 自演进理论（Reflexion / ACE / DGM）** 的工程化 AI Coding Agent 治理体系与基础工具集。
 
 ---
 
-## 2. 文件结构与阅读路径 ⛔
+## 1. v3.0 核心理论框架
 
-| 文件 | 体积 | 定位 | 什么时候读 |
-|---|---|---|---|
-| `README.md`（本文件） | 动态更新 | 总索引 / 路由表 | 每次进入先读 |
-| [`01-core-spec.md`](01-core-spec.md) | <64KB | **核心规范**（§0~§10） | 立规范、查机制时，**分段读**（>300 行禁整读） |
-| [`02-agent-workflow.md`](02-agent-workflow.md) | <64KB | **SOP 全文**（§3 展开） | 执行任务、做评审、建分支时 |
-| [`03-project-delivery.md`](03-project-delivery.md) | <64KB | **项目交付治理附册**（风险分级启用） | 大功能、生产发布、兼容/数据变更时按需读 |
-| [`90-reference-and-templates.md`](90-reference-and-templates.md) | 动态更新 | 模板集 + 出处对照 + Agent 领域参考 | 要复制模板、追溯条款出处时 |
-| [`2026-11-13-initial-research-notes.md`](2026-11-13-initial-research-notes.md) | ~22KB | 初始 Agent/文档体系调研原始报告 | 溯源、审计时（默认不读） |
+本体系吸取 [ACE (ICLR 2026)](https://arxiv.org/abs/2510.04618)、[Darwin Gödel Machine](https://arxiv.org/abs/2505.22954)、[ADAS](https://arxiv.org/abs/2408.08435)、[Reflexion](https://arxiv.org/abs/2303.11366)、[arXiv:2602.11988](https://arxiv.org/abs/2602.11988)、[Humans on the Loop](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)、[Maintainability Sensors](https://martinfowler.com/articles/sensors-for-coding-agents.html) 与 [Are Harnesses Worth the Cost?](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html)：
 
-**阅读预算** ⛔（遵守本规范自己的 §4.2）：单任务最多读 3 份主题文档；单文件 >300 行禁止整读，先 grep 标题 → 再分段精读。
+1. **人机双环控制论**：人类主导 Why Loop 并站在 How Loop 之上（On the Loop），遇到失败优先升级 Harness 而不是只改一次代码。
+2. **Guides × Sensors 控制矩阵 & 模型成本调度**：计算型传感器优先于文本说教；Frontier 清晰任务用「终局独立门禁」省去 10 倍内环开销，轻量/高风险任务用连续内环传感做可执行注意力。
+3. **`AGENTS.md` 非显性增量（≤120 行）**：剥离目录百科与常识，仅留定制命令、禁区与不变量，避免 >20% 推理成本税。
+4. **棘轮、遥测与 ACI**：通过报错即提示、可查询传感器 CLI、可审计豁免棘轮、传感器有效性遥测与周期性 GC 防止代码和文档双腐化。
+5. **三尺度 Agent 自演进（防 Brevity Bias & Context Collapse）**：任务内 Reflexion 有界反思 → 跨任务 **ACE 结构化 Delta Playbook**（配可执行 Curator 引擎）→ 体系级 DGM 谱系档案与沙箱非退化门禁。
 
-### 命名速查（规则全文见 [01-core-spec.md §1.3](01-core-spec.md)）
+---
 
-| 类型 | 命名 | 示例（本项目） |
-|---|---|---|
-| 约定入口（平台固定大写） | `README.md` / `AGENTS.md` / `CHANGELOG.md` | `README.md` |
-| 规范系列（按阅读顺序） | `<两位序号>-<kebab-case>.md` | `01-core-spec.md`、`02-agent-workflow.md` |
-| 高频参考/模板（高位序号） | `90-<kebab-case>.md` | `90-reference-and-templates.md` |
-| 稳定文档（跨文引用） | `<稳定 ID>-<topic>.md` | `GOV-001-decision-policy.md`、`PIT-012-…` |
-| 时点快照（调研/审计/会议） | `YYYY-MM-DD-<topic>.md` | `2026-11-13-initial-research-notes.md` |
-| ADR | `adr/NNNN-<topic>.md` | `adr/0007-expand-contract-migration.md` |
+## 2. 快速上手与内置工具
 
-禁止：空格、下划线、中文、emoji、混合大小写（约定入口除外）；`final/v2/new/latest/copy/副本/最终版` 等状态词；无区分力的 `notes.md`/`misc.md`。
+```bash
+# 1. 运行全仓规范一致性门禁（exit 0=VERIFIED / 1=FAILED / 3=SKIPPED）
+node scripts/spec-check.mjs
 
-```
-新任务进入路径（推荐）：
-  README.md（你在这）
-    → 01-core-spec.md §0.3 权威优先级 + 对应主题章（按需 1~2 章）
-    → 02-agent-workflow.md 对应小节（执行时）
-    → 90-reference-and-templates.md 对应模板（落地时）
+# 2. 运行门禁反例自测与 ACE Playbook 策展引擎单元测试
+node scripts/spec-check.test.mjs
+node scripts/playbook-curate.test.mjs
 ```
 
 ---
 
-## 3. 核心规范章节地图
+## 3. 文档与工具全景导航
 
-| 章 | 主题 | 关键机制 |
+> 所有活跃规范均严格 **≤300 行**，支持无截断直接精读。
+
+| 文件 | 职责定位 | 适用场景 |
 |---|---|---|
-| §0 | 总纲 | 四大失效模式、十条核心原则、**权威优先级七级裁决表** |
-| §1 | 项目结构 | 标准布局、AGENTS.md 三档容量分级、命名与元信息、日期任务区 |
-| §2 | 文档体系 | Diátaxis 四象限、索引四表、ADR、**变更-文档联动矩阵** |
-| §3 | Agent 工作规范 | ⚠️ 已拆分 → [`02-agent-workflow.md`](02-agent-workflow.md) |
-| §4 | 上下文管理 | 三层信息架构、阅读预算、长会话治理、**长文档截断检测 §4.6**、**提示词治理 §4.7**、**Agent 回归 §4.8** |
-| §5 | 防幻觉 | 先读后说、事实三级 + 双源核验、禁止编造七条、数字口径勘误 |
-| §6 | 防过度自信 | 完成声明四要件、目标/实测分离、自检清单、**停止条件七条** |
-| §7 | 踩坑沉淀 | 触发 T-1~T-8、六字段模板、落位分流、**升级链（坑→机制）**、防膨胀退役 |
-| §8 | 文档归档 | 三态生命周期、五步归档 SOP、CHANGELOG 窗口化、定期清理仪式 |
-| §9 | 知识方法论 | 知识分级、沉淀仪式、索引责任、**知识债三档**、机检清单七项 |
-| §10 | 落地指南 | 新项目 Checklist、存量三层迁移、工具对接 |
-| 项目推进附册 | [03-project-delivery.md](03-project-delivery.md) | 风险分级、需求变更、DRI、用户验收、发布就绪、兼容/弃用、隐私、供应链 |
-
----
-
-## 4. 版本增量与重要补强
-
-### v1.1：Agent 工作治理
-
-- 修复 AGENTS.md 容量红线矛盾，采用三档分级；将超限规范拆分，避免静默截断。
-- 新增分支/规范版本/安全、代码评审/测试、上下文截断、提示词治理、Agent 回归、多 Agent 冲突处置。
-
-### v1.2：项目推进与交付治理
-
-| 新增 | 位置 | 解决的推进风险 |
-|---|---|---|
-| 风险分级 + DRI/责任矩阵 | [03 §2~§3](03-project-delivery.md) | 避免小改重流程，也避免高风险事项无人负责 |
-| 需求基线 + 变更影响评估 | 03 §4 | 控制范围漂移、验收口径移动和返工 |
-| 阶段门 G0~G7 | 03 §5 | 让项目有明确继续/暂停/签核条件 |
-| 用户结果/无障碍验收 | 03 §6 | 防止只有开发者自证、技术正确但用户无法完成任务 |
-| 发布就绪/观测/runbook/Go-No-Go | 03 §7 | 防止“本地构建通过”却无法在目标环境安全运行 |
-| 兼容矩阵/渐进弃用/升级顺序 | 03 §8 | 降低多版本、多个消费者和数据 schema 升级风险 |
-| 数据生命周期与隐私风险 | 03 §9 | 补齐超出密钥本身的个人/业务数据治理 |
-| SBOM/许可证/构建来源证明 | 03 §10 | 把供应链与许可问题提前到发布前发现 |
-| Continue/Pivot/Stop 里程碑复核 | 03 §11 | 避免沉没成本导致无价值项目持续消耗资源 |
-
-> 本轮仅核实来源原文中的机制，不把它们夸大为普适法定要求。Google SRE 页面抓取失败，未引用其具体内容。小项目按 L/M/H 风险档裁剪。
-
-### v1.3：文档命名统一（本轮）
-
-- 核心规范新增 [§1.3 文档命名规范](01-core-spec.md)：文件名语法、序号/稳定 ID/日期前缀体系、禁止命名、标题与链接、重命名纪律。
-> 历史重命名记录（仅供追溯，非当前有效路径）：旧 AGENT-PROJECT-SPEC.md → `01-core-spec.md`；旧 03-Agent工作规范.md → `02-agent-workflow.md`；旧 04-项目推进与交付治理.md → `03-project-delivery.md`；旧 appendix.md → `90-reference-and-templates.md`；旧 research-notes.md → `2026-11-13-initial-research-notes.md`。以上旧名均不可再作为链接使用。
-
-## 5. 维护规则
-
-1. **谁写谁登记**：新增/移动文件必须同步更新本表 §2 与对应索引。
-2. **命名先于内容**：新文件名必须符合 [§1.3](01-core-spec.md)；重命名按 §1.3.4 原子化更新全部引用。
-3. **版本语义化**（遵循 [02 §3.12](02-agent-workflow.md)）：MAJOR = 红线或规则不兼容；MINOR = 新增条款；PATCH = 澄清。
-4. **改完跑校验**：至少核对 ① 文件体积未超 64KB；② 交叉引用编号存在；③ 本表 §2 与实际文件一致；④ 无断链、无旧文件名残留。
-5. **废弃不删除**：标 `DEPRECATED` + 替代指针，保留一个版本周期。
-6. **改动留痕**：在 `01-core-spec.md` 末尾的「v1.x 变更」行追加摘要。
-
----
-
-## 6. 快速自检（接手任务前）
-
-```
-□ 我读过 README（本文件）与 01-core-spec.md §0.3 权威优先级吗？
-□ 当前任务涉及的分支/版本/安全条款（02 §3.11~3.13）我核对了吗？
-□ 我是否在遵守阅读预算（≤3 篇主题文档，>300 行文件分段读）？
-□ 我新建/重命名的文件符合 §1.3 命名规则，且所有引用已同步吗？
-□ 我引入的每一条结论，都能给出证据位置吗？
-□ 我有没有把"没验证"说成"已完成"？
-```
-
-任一为否 → 回到对应章节，不要直接开工。
+| `README.md`（本文件） | **人类入口**：核心理论、快速上手与全景导航 | 首次了解或向团队引入本体系 |
+| [AGENTS.md](AGENTS.md) | **Agent 协议**（≤120 行）：非显性规则、命令契约与机器摘要 | Agent 接手本仓任务时首读 |
+| [CHANGELOG.md](CHANGELOG.md) | **版本契约**：`[Unreleased]` 与近 8 版发布及迁移记录 | 查版本演进与升级影响 |
+| [01-harness-architecture.md](01-harness-architecture.md) | **控制论与经济学**：Why/How 双环、2×2 矩阵、模型分档调度与权威顺序 | 理解架构、裁决冲突、规划成本 |
+| [02-context-and-repo-design.md](02-context-and-repo-design.md) | **环境与文档治理**：ACI/可查询 CLI、根文档边界、命名与滚动归档 | 改造仓库可驾驭性与防文档膨胀 |
+| [03-execution-and-verification.md](03-execution-and-verification.md) | **执行与独立验收**：微循环、Reflexion 自省、防自产自销、安全底线 | 日常开发、多 Agent 协作与验收 |
+| [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) | **交付、防偏离与遥测**：L/M/H、G0~G7、棘轮豁免、传感器遥测与 GC | M/H 级交付、防偏离与熵减治理 |
+| [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **Agent 自我迭代体系**：Reflexion/ACE/DGM 三尺度演进、触发与升级链 | 构建跨会话自我改进的经验飞轮 |
+| [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献对照**：A1~A6 模板、版本迁移映射与论文/工程一手来源 | 复制模板、升级迁移与文献溯源 |
+| [2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md) | **v1.0 初始调研归档**：早期调研底稿（只读历史快照） | 仅历史审计溯源，日常默认不读 |
+| [scripts/spec-check.mjs](scripts/spec-check.mjs) | **全仓门禁脚本**（配 [反例测试](scripts/spec-check.test.mjs)） | 提交前与 CI 自动运行 |
+| [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE Playbook 策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 确定性增量合并、查询与自动退役 |

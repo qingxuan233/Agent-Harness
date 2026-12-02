@@ -1,55 +1,54 @@
 # AGENTS.md
 
-> 本仓库是**文档型规范仓库**，不含可执行产品代码。Agent 在此工作时遵循以下最小协议；完整规范见 `01-core-spec.md`。
-> 维护：任何 Agent 或人类均可修订；规范版本变更须同步更新 `01-core-spec.md` 头部版本行与 `README.md` 变更记录。
-> 最近更新：2026-11-13 ｜ 规范版本：v1.3
+> 规范版本：v3.0 ｜ 更新：2026-12-02 ｜ 门禁：`node scripts/spec-check.mjs`
+> 定位：本仓库为**规范与可执行 Harness 工具仓（Agent-Harness）**；本文件仅记录非显性硬约束与命令契约（[01-harness-architecture.md](01-harness-architecture.md) §3.1）。
 
-## 0. 优先级与阅读顺序
+## 1. 权威顺序与阅读预算
 
-权威顺序：用户当前指令 > 本文件 > `01-core-spec.md` > 各附册 > `90-reference-and-templates.md` > 日期快照。
-阅读预算：单任务最多 3 份主题文档；单文件 >300 行禁止整读，先 grep 标题再分段。
+- **裁决顺序**：用户本轮指令 > 本文件 > `spec-check` 门禁 > `01~05` 规范分册 > `90-reference-and-templates.md` > `2026-11-13-initial-research-notes.md`（历史快照默认不读）。
+- **预算**：单任务主题文档 ≤3 份；修改文件前必须先读原文。
 
-| 任务 | 阅读 |
-|---|---|
-| 第一次接手 | `README.md` → `01-core-spec.md` §0.3 |
-| 改规范内容 | `01-core-spec.md` 对应章节 |
-| 改文件名/链接 | `01-core-spec.md` §1.3 |
-| 项目交付/发布相关 | `03-project-delivery.md` |
-| 需要模板 | `90-reference-and-templates.md` 附录 A |
+## 2. 校验与工具命令（三态退出码）
 
-## 1. 项目一句话
-
-一套面向 AI Agent 与人类协作的通用项目规范体系，覆盖项目结构、文档体系、Agent 工作 SOP、防错乱/防幻觉/防过度自信、踩坑沉淀、归档与知识方法论、项目交付治理。
-
-## 2. 常用命令
-
-| 命令 | 作用 | 期望结果 |
+| 命令 | 作用 | 退出码契约 |
 |---|---|---|
-| `git status --short` | 查看变更 | 清楚列出待提交文件 |
-| 相对链接检查 | 校验所有 `](xxx.md)` 目标存在 | 无断链 |
-| 体积检查 | 单文件 < 64KB | 全部通过 |
+| `node scripts/spec-check.mjs` | 全仓门禁（命名/≤300行/<64KB/链接/路径卫生/版本/索引/禁 emoji） | `0`=VERIFIED，`1`=FAILED，`3`=SKIPPED |
+| `node scripts/spec-check.test.mjs` | 门禁反例自测套件（验证违规必被拦截） | `0`=VERIFIED，`1`=FAILED |
+| `node scripts/playbook-curate.test.mjs` | ACE Playbook 增量策展引擎单元测试 | `0`=VERIFIED，`1`=FAILED |
+| `git status --short` | 核对工作区与 untracked 文件 | `0`=正常 |
 
-## 3. 操作边界
+## 3. 操作边界与硬性不变量
 
-| 可直接执行 | 须授权 | 始终禁止 |
+| 可直接执行 | 须本轮明确授权 | 始终禁止 |
 |---|---|---|
-| 读文件、改文档、检查链接与体积 | 删除/重命名已被外部引用的文档、`git push`、改远程 | 泄露凭据、改校验器使其通过、删 git 历史 |
+| 读文件、改文档、运行 `scripts/` 门禁与单测、只读 git 查询 | 删除/重命名外部引用文件、`git push`、改远程、调高体量阈值 | 弱化校验器使其变绿、将 `exit 3` 当通过、提交本机绝对路径或凭据、在正文中引入 emoji 或 `#anchor` 链接 |
 
-## 4. 硬性规则
+1. **同步联动**：改动规范条款或版本号，必须同步 `AGENTS.md`、`README.md`、`01-harness-architecture.md`、`CHANGELOG.md` 并通过全部脚本。
+2. **防坍塌演进**：跨任务经验更新采用 ACE 增量 Delta 机制，严禁 LLM 对长经验库做整文件重写。
+3. **停止条件**：权威冲突、须越权、证据不足、预算耗尽、同类连续失败 2 次，或发现自己在弱化校验 → 立即停下给出 2~3 个选项。
 
-1. 任何结论给证据位置（文件:行号）。
-2. 未运行检查不得写「已验证」；未验证项列出步骤。
-3. 重命名文件必须同步全部引用并确认无断链（§1.3.4）。
-4. 文件名遵守 §1.3.1：小写 ASCII kebab-case，约定入口除外。
-5. 一次性产物放日期快照或 temp/，不污染正式文档。
+## 4. 机器可读契约
 
-## 5. 禁止清单
+```yaml
+spec_version: "3.0"
+exit_codes: { 0: VERIFIED, 1: FAILED, 3: SKIPPED }
+limits:
+  agents_md_warn_lines: 120
+  agents_md_max_lines: 200
+  active_doc_max_lines: 300
+  single_file_max_bytes: 65536
+  changelog_max_versions: 8
+forbidden:
+  - local_absolute_paths
+  - markdown_anchor_links
+  - emoji_in_active_specs
+  - retired_v1_v2_filenames
+  - mutating_validators_to_pass
+```
 
-- 编造未读过的文件内容或命令输出。
-- 用「可能/大概/应该/看起来」收尾掩盖未验证。
-- 为了让检查通过而修改检查本身。
-- 提交 `.env`、凭据、私钥或本机绝对路径。
+## 5. 本文件维护
 
-## 6. 停止条件
+- **触发**：同一偏差被纠正 2 次、门禁命令变化或规范升版时同步更新；**新增一行优先精简等量旧行**，守住 ≤120 行推荐线。
+- **改后必跑**：`node scripts/spec-check.mjs && node scripts/spec-check.test.mjs && node scripts/playbook-curate.test.mjs`。
 
-冲突/越权/证据不足/阅读预算用尽/同类失败连续 2 次 → 停下并报告，给出 2~3 个选项。
+<!-- END-OF-PROTOCOL -->

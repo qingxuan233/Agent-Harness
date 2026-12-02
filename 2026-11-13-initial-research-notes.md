@@ -2,15 +2,15 @@
 
 > 文件名：`2026-11-13-initial-research-notes.md` ｜ 类别：日期时点快照
 > 本文件是《AGENT 通用项目规范》的调研过程存档：4 路并行调研的原始报告汇总。
-> 性质：时点快照（2026-11-13）。结论已沉淀进规范正文（现 `01-core-spec.md` 等），本文件仅作溯源用，默认不读。
+> 性质：时点快照（2026-11-13）。结论已沉淀进规范正文（现 `01-core-spec.md` 等），本文件仅作溯源用，默认不读。注：v1.4 对文中本地工作区盘符路径已做 `<local-code-root>` 脱敏。
 
 ---
 
 ## 报告一：survey-haydn —— haydn-server 知识沉淀体系
 
-**概况**：由 Redmi K40 Pro 实战升级而成的「Android 手机→家用服务器」通用方法论知识库，明确「为长期由 Agent 迭代设计」。核心是四层知识（methodology 规范 / guardrails 红线 / pitfalls 证据 / toolkit 工具）+ cases 实证层 + 冻结旧证据（docs/、scripts/、android-bridge/）。【事实：D:\CODE\haydn-server\README.md L3-16】
+**概况**：由 Redmi K40 Pro 实战升级而成的「Android 手机→家用服务器」通用方法论知识库，明确「为长期由 Agent 迭代设计」。核心是四层知识（methodology 规范 / guardrails 红线 / pitfalls 证据 / toolkit 工具）+ cases 实证层 + 冻结旧证据（docs/、scripts/、android-bridge/）。【事实：<local-code-root>/haydn-server/README.md L3-16】
 
-### 1. AGENTS.md 骨架与关键规则（D:\CODE\haydn-server\AGENTS.md，287 行）
+### 1. AGENTS.md 骨架与关键规则（<local-code-root>/haydn-server/AGENTS.md，287 行）
 骨架 11 节：§0 十分钟启动清单（唯一权威读序+阅读预算）｜§1 角色目标｜§2 分层与权威优先级（含 Agent 操作边界三级表：可直接做/须授权/始终禁止）｜§3 红线 8 条自检｜§4 命名/ID/front matter/链接约定｜§5 任务协议（单 Agent 七步、多 Agent 写范围互斥、报告必含证据）｜§6 五类扩展 SOP 速查｜§7 验证与 DoD｜§8 机器可读接口（含 backlog 最小结构）｜§9 当前阶段与缺口｜§10 本文件维护。
 
 最有价值规则（原文）：
@@ -22,7 +22,7 @@
 6. 「模板不写 TODO 占位；宁可标注『待验证』也不要留空」
 
 ### 2. 知识体系全景
-- **pitfalls/**（PIT-000..021，22 条）：证据层，「每条 PIT 回答：怎么坏掉的/为什么坏/怎么避免和修/怎么验证修好了」；严重度 S1-S4；四途径检索（ID/严重度/域/机器索引）。**条目模板原文**（D:\CODE\haydn-server\pitfalls\README.md §3 条 5）：「文件名 ASCII；front matter 是**文件头部**（首行 `---` 到下一个 `---`）；必填 8 键 + PIT 额外必需 `severity`、`domain`；正文固定七个 H2：`症状 / 触发场景 / 根因 / 规避与修复 / 验证 / 关联 / 证据`；只用相对链接、禁止 `#anchor`、禁止绝对路径/IP/凭据/个人信息；建议 40–80 行。」实例 PIT-002：症状段给可 grep 关键字（RescueParty、`Can't find service: package`），证据段全部回链冻结案例；PIT-019 示范「安全承诺 vs 已落地实现」逐条核对。新增五步：找证据→取号（只增不复用）→按模板建文件→交叉链接→跑校验。
+- **pitfalls/**（PIT-000..021，22 条）：证据层，「每条 PIT 回答：怎么坏掉的/为什么坏/怎么避免和修/怎么验证修好了」；严重度 S1-S4；四途径检索（ID/严重度/域/机器索引）。**条目模板原文**（<local-code-root>/haydn-server/pitfalls/README.md §3 条 5）：「文件名 ASCII；front matter 是**文件头部**（首行 `---` 到下一个 `---`）；必填 8 键 + PIT 额外必需 `severity`、`domain`；正文固定七个 H2：`症状 / 触发场景 / 根因 / 规避与修复 / 验证 / 关联 / 证据`；只用相对链接、禁止 `#anchor`、禁止绝对路径/IP/凭据/个人信息；建议 40–80 行。」实例 PIT-002：症状段给可 grep 关键字（RescueParty、`Can't find service: package`），证据段全部回链冻结案例；PIT-019 示范「安全承诺 vs 已落地实现」逐条核对。新增五步：找证据→取号（只增不复用）→按模板建文件→交叉链接→跑校验。
 - **guardrails/**（GRD-000..014）：约束层。front matter 额外必需 `severity`(blocker/warning)+`scope`(device/server/agent/repo)；正文固定五节：红线(MUST NOT)→为什么→允许的替代→检查方式→关联。核心：「每条红线都必须能被检查：命令可复现，或给出可逐项勾选的人工核对清单」（guardrails\README.md §5）。GRD-012 为 Agent 行为总则（R1 先只读核对/R3 不伪造验收/R5 不改校验器通过验收/R6 失败即回滚/R7 不删偏差记录）。
 - **methodology/**（MTH-000..011，12 篇）：规范层；门户给「人类 30 分钟/Agent 分层最小」双读径+文档地图表。关键篇 08-agent-handoff.md：**五级事实分级**（事实=已验证附证据／案例实证=链接案例注明设备版本时间／假设=写明验证方式与证伪时机／目标=与实测分栏／待验证=进 backlog 不得静默消失）+ 禁止用语「应该没问题/肯定可以/前文写过所以肯定对」+ 变更传播矩阵。
 - **inventory/**（61 文件，gitignored 除 README）：运行期采集快照，「给文档提供可追溯实测证据；是证据，不是状态源」。命名 `<类型>-<时间戳>.<ext>` + `-latest` 指针；成对产出 json（可回滚）+ md/txt（可读）。

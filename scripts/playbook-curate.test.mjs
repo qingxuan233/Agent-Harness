@@ -22,6 +22,7 @@ const tests = [
               root_cause: 'Exception matcher missed SocketTimeoutException',
               fix: 'Map downstream timeout to 202 + monitor Location header',
               verify_cmd: 'npm run test:contract -- timeout',
+              tags: ['timeout', 'http-202'],
               source: 'PR-12',
             },
           ],
@@ -42,6 +43,7 @@ const tests = [
               root_cause: 'Default JsonSerializer emits type headers',
               fix: 'Disable ADD_TYPE_INFO_HEADERS in producer config',
               verify_cmd: 'npm run test:kafka',
+              tags: ['kafka', 'wire-contract'],
               source: 'PR-14',
             },
           ],
@@ -58,15 +60,39 @@ const tests = [
     run: () => {
       const pb0 = createEmptyPlaybook();
       const r1 = curatePlaybook(pb0, {
-        adds: [{ domain: 'api', symptom: 'Timeout returns 503', fix: 'Return 202', source: 'PR-1' }],
+        adds: [{ domain: 'api', symptom: 'Timeout returns 503', fix: 'Return 202', tags: ['timeout'], source: 'PR-1' }],
       });
       const r2 = curatePlaybook(r1.playbook, {
-        adds: [{ domain: 'api', symptom: 'timeout returns 503!', fix: 'Return 202', source: 'PR-5' }],
+        adds: [{ domain: 'api', symptom: 'timeout returns 503!', fix: 'Return 202', tags: ['retry'], source: 'PR-5' }],
       });
       assert.equal(r2.playbook.active.length, 1);
       assert.equal(r2.stats.merged, 1);
       assert.equal(r2.playbook.active[0].helpful, 2);
+      assert.deepEqual(r2.playbook.active[0].tags, ['retry', 'timeout']);
       assert.deepEqual(r2.playbook.active[0].sources, ['PR-1', 'PR-5']);
+    },
+  },
+  {
+    name: 'A-Mem bidirectional linking connects shared tags across domains and supports multi-hop query',
+    run: () => {
+      const r1 = curatePlaybook(createEmptyPlaybook(), {
+        adds: [
+          { domain: 'api', symptom: 'Timeout returns 503', fix: 'Return 202', tags: ['contract', 'timeout'] },
+          { domain: 'kafka', symptom: 'Null optional categories field', fix: 'Omit null field', tags: ['contract'] },
+          { domain: 'ui', symptom: 'Button focus ring clipped', fix: 'Add outline offset', tags: ['a11y'] },
+        ],
+      });
+      const pb = r1.playbook;
+      assert.ok(pb.active[0].links.includes('PB-002'));
+      assert.ok(pb.active[1].links.includes('PB-001'));
+      assert.equal(pb.active[2].links.length, 0);
+
+      const multiHop = queryPlaybook(pb, { tag: 'timeout', top: 1, includeLinked: true });
+      assert.equal(multiHop.length, 2);
+      assert.deepEqual(
+        multiHop.map((x) => x.id),
+        ['PB-001', 'PB-002']
+      );
     },
   },
   {
@@ -113,9 +139,9 @@ const tests = [
     run: () => {
       const pb = curatePlaybook(createEmptyPlaybook(), {
         adds: [
-          { domain: 'api', symptom: 'S1', fix: 'F1' },
-          { domain: 'api', symptom: 'S2', fix: 'F2' },
-          { domain: 'db', symptom: 'S3', fix: 'F3' },
+          { domain: 'api', symptom: 'S1', fix: 'F1', tags: ['t1'] },
+          { domain: 'api', symptom: 'S2', fix: 'F2', tags: ['t2'] },
+          { domain: 'db', symptom: 'S3', fix: 'F3', tags: ['t3'] },
         ],
         votes: [{ id: 'PB-002', verdict: 'helpful' }],
       }).playbook;
@@ -125,6 +151,7 @@ const tests = [
       assert.equal(topApi[0].id, 'PB-002');
       const md = renderPlaybookMarkdown(pb);
       assert.ok(md.includes('PB-002 [api] S2'));
+      assert.ok(md.includes('tags=[t2]'));
     },
   },
 ];

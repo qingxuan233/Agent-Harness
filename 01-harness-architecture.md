@@ -1,8 +1,8 @@
 # 01 · Harness 控制论架构与第一性原理
 
-> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 协议入口：[AGENTS.md](AGENTS.md)
+> 版本：v3.3 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 协议入口：[AGENTS.md](AGENTS.md)
 > 阅读收益（人）：建立 `Agent = Model + Harness` 的控制论工程直觉，理解为何纯靠 Prompt 不可靠及如何按模型与风险设计低成本高可靠框架。
-> 理论基座：[Böckeler Harness Engineering](https://martinfowler.com/articles/harness-engineering.html)、[Humans on the Loop](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)、[Maintainability Sensors](https://martinfowler.com/articles/sensors-for-coding-agents.html)、[Cost Economics](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html)、[arXiv:2602.11988](https://arxiv.org/abs/2602.11988)。
+> 理论基座：[Böckeler Harness Engineering](docs/90-archive/engineering/2026-04-martinfowler-harness-engineering.md)、[Humans on the Loop](docs/90-archive/engineering/2026-03-martinfowler-humans-and-agents.md) 等已全数沉淀至 [本地知识档案库](docs/90-archive/README.md)。
 
 ---
 
@@ -54,11 +54,12 @@ Kief Morris（2026）将软件交付拆为两个耦合循环：
 
 ## 4. 上下文经济学与模型分层调度（实证驱动）
 
-### 4.1 `AGENTS.md` 的「最小非显性原则」
+### 4.1 `AGENTS.md` 的「最小非显性原则」与被动索引 vs Skills 分工
 
-[ETH Zurich & LogicStar (arXiv:2602.11988v3)](https://arxiv.org/abs/2602.11988) 在 SWE-bench 与真实仓库数据集 CTXbench 上实证发现：
-- 由 LLM 自动生成的仓库概览型上下文文件（如 `/init`）**无法提升任务成功率**，反而让推理成本与步骤上升 **>20%**；
-- 开发者手写的非标准约束虽比自动生成高出约 7%，但目录结构百科等「模型自己读文件树就能看懂的信息」毫无正收益，纯属上下文税。
+[ETH Zurich & LogicStar (arXiv:2602.11988v3)](docs/90-archive/papers/2026-arxiv-2602-11988-evaluating-agents-md.md) 实证表明，LLM 自动生成的仓库概览不提效反增 **>20%** 成本；而 [Vercel 实证 (2026-01)](docs/90-archive/engineering/2026-01-vercel-agents-md-evals.md) 则证明：**56% 的场景下按需 Skill 根本不会被 Agent 主动触发（仅 79%）**，把极简压缩索引（8KB 管道符映射表）放进 `AGENTS.md` 消除触发决策点后通过率达到 **100%**。因此两者精确分工如下：
+
+- **放进 `AGENTS.md`（被动常驻，≤120 行）**：非显性命令与退出码、模块特有禁区、以及**压缩后的关键文档路由索引**；
+- **放进 `Skills`（按需加载）**：纵向、多步、有副作用或人工发起的流程（发布、迁移），且须遵循 [Agent Skills 开放规范](docs/90-archive/specs/agent-skills-specification.md) 与 [OpenHands 收录准则](docs/90-archive/papers/2024-arxiv-2407-16741-openhands.md)（不替模型已精通的标准库做多余封装）。
 
 **正反例对比（`AGENTS.md` 该写什么）**：
 
@@ -67,24 +68,25 @@ Kief Morris（2026）将软件交付拆为两个耦合循环：
 - 本项目使用 React 18 和 TypeScript，src/components 放组件，src/utils 放工具函数...
 - 请写出清晰可维护的代码，遵循 DRY 原则，提交代码前仔细检查逻辑。
 
-# 正例（仅非显性增量：不写必踩坑的定制事实）
+# 正例（仅非显性增量 + 压缩文档路由）
 - 测试前必须先执行 `pnpm db:seed:test`，直接跑 `pnpm test` 会因缺字典表报错（exit 1）。
 - 金额字段全仓以整数「分」存储，禁止在 Domain 层引入浮点数。
-- 校验脚本退出码契约：0=通过，1=失败，3=跳过（严禁把 3 当通过）。
+- [框架索引] root: ./.next-docs | 规则: 优先查本地索引而非凭预训练记忆 | routing:{...}
 ```
 
 容量约束：`AGENTS.md` 推荐 **≤120 行**（硬上限 200 行），末尾保留截断哨兵 `<!-- END-OF-PROTOCOL -->`。
 
-### 4.2 按模型能力与风险分档的成本调度
+### 4.2 固定流水线 vs 自主循环 & 按模型成本调度
 
-[Naresh Jain (2026-10)](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html) 的对照实验（178 项外部验收测试 × 10 轮重复）揭示了决定性的经济规律：
-- **Frontier 旗舰模型**：无 Harness 10/10 通过（均值 $0.41、6.9 分钟）；全程运行重型内环 Harness 虽也 10/10 通过，却消耗 **10.5 倍 Token**（$2.68、19.9 分钟），纯属过度管控浪费。
-- **成本优化/轻量模型**：无 Harness 仅 **3/10** 通过（败在超时处理、消息头契约、环境变量名等集成接缝）；开启内环 Harness 后跃升至 **10/10**（$0.27），**比裸跑旗舰模型还便宜 33% 且同等可靠**。
+依据 [Agentless (arXiv:2407.01489)](docs/90-archive/papers/2024-arxiv-2407-01489-agentless.md) 与 [Naresh Jain 成本实验](docs/90-archive/engineering/2026-10-martinfowler-are-harnesses-worth-the-cost.md)：并非所有任务都需昂贵的自主循环。对于路径明确的缺陷定位，**固定分层流水线（目录树 → 骨架摘要 → 局部修改 + 回归过滤）** 成本低至 $0.34 且更稳定；而在需要多轮自愈的任务上：
+- **Frontier 旗舰模型**：无 Harness 10/10 通过（$0.41）；强加全量内环传感使 Token 暴增 **10.5 倍**（$2.68）却无额外收益。
+- **轻量/低成本模型**：无 Harness 仅 **3/10** 通过；开启内环传感后跃升至 **10/10**（$0.27），**比裸跑旗舰模型还便宜 33%**。
 
-| 场景组合 | 前馈策略 | 传感器运行时机 | 工程原理 |
+| 场景组合 | 架构与前馈策略 | 传感器运行时机 | 工程原理 |
 |---|---|---|---|
-| **高能力模型 + L/M 级清晰任务** | 极简 `AGENTS.md` + 清晰契约 | **终局独立门禁**（交付前运行一次完整外环验收） | 避免内环 10 倍 Token 开销，同时守住独立验收底线 |
-| **轻量/低成本模型** 或 **H 级复杂边界任务** | 契约 + Fixture 示例 + 专用 Skill | **内环连续传感**（每次局部改动即时运行快检与契约 Mock） | 用传感器充当「可执行注意力（Executable Attention）」，拉回遗漏边界 |
+| **路径明确常规任务** | **固定分层流水线**（Agentless / Workflow） | 每阶段确定性过滤与回归校验 | 零循环发散，最低成本与最高可复现性 |
+| **高能力模型 + 开放清晰任务** | 极简 `AGENTS.md` + 清晰契约 | **终局独立门禁**（交付前运行完整外环验收） | 避免内环 10 倍 Token 开销，守住独立验收 |
+| **轻量模型** 或 **H 级复杂边界** | 契约 + Fixture 示例 + 条件化 Rule | **内环连续传感**（每次局部修改即时快检） | 充当「可执行注意力」，防止超时与序列化漏网 |
 
 ---
 

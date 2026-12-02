@@ -214,6 +214,40 @@ const tests = [
         assert.equal(res.exitCode, 1);
         assert.ok(res.errors.some((e) => e.includes('[INDEX]') && e.includes('orphan doc')));
       });
+      withTempDir((dir) => {
+        fs.mkdirSync(path.join(dir, 'docs', '90-archive', 'papers'), { recursive: true });
+        fs.writeFileSync(path.join(dir, 'docs', '90-archive', 'README.md'), '# Archive\n', 'utf8');
+        fs.appendFileSync(path.join(dir, 'README.md'), '\n- [Archive](docs/90-archive/README.md)\n');
+        fs.writeFileSync(path.join(dir, 'docs', '90-archive', 'papers', 'sample-paper.md'), '# Sample\n', 'utf8');
+        const res = runChecks(dir);
+        assert.equal(res.exitCode, 1);
+        assert.ok(res.errors.some((e) => e.includes('[INDEX]') && e.includes('orphan archive')));
+      });
+    },
+  },
+  {
+    name: 'Validates SKILL.md frontmatter name matching parent directory and description non-empty',
+    run: () => {
+      withTempDir((dir) => {
+        const skillDir = path.join(dir, '.agents', 'skills', 'code-review');
+        fs.mkdirSync(skillDir, { recursive: true });
+        fs.writeFileSync(
+          path.join(skillDir, 'SKILL.md'),
+          '---\nname: wrong-name\ndescription: Review diffs.\n---\n# Body\n',
+          'utf8'
+        );
+        const badRes = runChecks(dir);
+        assert.equal(badRes.exitCode, 1);
+        assert.ok(badRes.errors.some((e) => e.includes('[SKILL]') && e.includes('must match directory')));
+
+        fs.writeFileSync(
+          path.join(skillDir, 'SKILL.md'),
+          '---\nname: code-review\ndescription: Review diffs against spec.\n---\n# Body\n',
+          'utf8'
+        );
+        const okRes = runChecks(dir);
+        assert.equal(okRes.exitCode, 0, `Expected valid SKILL.md to pass, got: ${okRes.errors.join('; ')}`);
+      });
     },
   },
 ];

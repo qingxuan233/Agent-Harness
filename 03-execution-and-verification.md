@@ -1,8 +1,8 @@
 # 03 · Agent 执行微循环、Reflexion 自省与独立验证
 
-> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
-> 阅读收益（人）：掌握长周期 Agent 防半成品烂尾、防盲目重试与破除「代码覆盖率幻觉」的独立验收方法。
-> 理论基座：[Anthropic 长周期 Harness](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)、[Plan-and-Act (ICML 2025, arXiv:2503.09572)](https://arxiv.org/abs/2503.09572)、[Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366)、[Maintainability Sensors](https://martinfowler.com/articles/sensors-for-coding-agents.html)。
+> 版本：v3.3 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
+> 阅读收益（人）：掌握长周期 Agent 防半成品烂尾、多 Agent 何时合/分边界、以及破除 `pass@1` 与覆盖率幻觉的独立验收方法。
+> 理论基座：[Anthropic 长周期 Harness](docs/90-archive/engineering/2025-anthropic-agent-harnesses-and-context.md)、[Cognition Multi-Agents](docs/90-archive/engineering/2025-06-cognition-dont-build-multi-agents.md)、[Anthropic Multi-Agent Research](docs/90-archive/engineering/2025-06-anthropic-multi-agent-research.md)、[τ-bench](docs/90-archive/papers/2024-arxiv-2406-12045-tau-bench.md)、[Stripe Minions](docs/90-archive/engineering/2026-02-stripe-minions.md)。
 
 ---
 
@@ -46,7 +46,7 @@ Attempt 1 failed (503) -> 重跑一次看看是不是网络抖动 -> Attempt 2 f
            下一轮单变量修正：在异常拦截器补充 SocketTimeoutException 并仅重跑 timeout 契约测试。
 ```
 
-**逃逸闸**：同一类根因连续 **2 次** 反思修正仍失败，立即停止内环并升级人类。
+**逃逸闸与昂贵 CI 上限**：同一类根因连续 **2 次** 反思修正仍失败，立即停止内环并升级人类；借鉴 [Stripe Minions](docs/90-archive/engineering/2026-02-stripe-minions.md) 经验，本地 <5 秒快检全修完后才触发完整 CI，且单次任务完整 CI 最多允许 **2 轮**（防边际收益递减下的算力空转）。
 
 ---
 
@@ -64,21 +64,22 @@ Attempt 1 failed (503) -> 重跑一次看看是不是网络抖动 -> Attempt 2 f
 | **须本轮明确授权** | 安装依赖、写库/迁移、修改 CI 与 Git 钩子、对外网络请求、删/改外部引用文件、`git push` | 说明影响面与回滚路径，获批再动 |
 | **始终禁止** | 泄露凭据、篡改或绕过门禁/断言（`--no-verify` 或 `core.hooksPath` 绕过）、删改 git 历史、直接改写归档区只读内容、替用户做不可逆决定 | 拒绝并上报 |
 
-### 3.3 多 Agent 协作与并发写防护
+### 3.3 多 Agent 协作与并发写防护（何时合 vs 何时分）
 
-- **写范围互斥**：并行子 Agent 在任务卡声明互不重叠的 `write_scopes`；共享文件由 Lead 串行收口终审。
-- **隔离上下文只传摘要**：探索型子 Agent 独立检索后只回传 ≤2k token 结构化摘要与 `文件:行号`；Lead 对核心结论必须抽查原文。
+- **单线程默认与写克制原则**（依据 [Cognition 实证](docs/90-archive/engineering/2025-06-cognition-dont-build-multi-agents.md)）：动作携带隐含决策；凡存在隐含设计耦合的实现任务**优先单线程线性执行**，严禁为追求表面并行而拆分并行写 Agent。
+- **可并行边界与文件直出**（依据 [Anthropic 研究](docs/90-archive/engineering/2025-06-anthropic-multi-agent-research.md)）：仅在**只读广泛调研、独立盲审，或文件/接口 `write_scopes` 完全正交互斥**时派出并行子 Agent；长报告/代码产物由子 Agent **直接写入外部文件并只回传路径引用 + ≤2k token 结构化摘要**，避免「传话游戏」失真（注意多 Agent 约耗 15× Token）。
 - **并发冲突处置**：遇文件版本冲突时，必须「重读最新版本 → 在最新内容上重做局部修改 → 重试」，严禁旧版本整文件覆盖。
 
 ---
 
 ## 4. 独立行为验收与安全底线
 
-### 4.1 破除「自测幻觉」与「覆盖率幻觉」
+### 4.1 破除「自测幻觉」「覆盖率幻觉」与「pass@1 幻觉」
 
 1. **避免自产自销**：如果同一个 Agent 既写实现又写测试，相同的需求误解会同时进入双方。关键业务与接口必须依赖**独立契约源**——人类或上游提供的 OpenAPI/AsyncAPI、不可变 `feature_list.json`、Approved Fixtures 或外部端到端验收环境；Agent 只允许把通过项标记为 `passes: true`，严禁删改判据。
 2. **覆盖率不等于有效性**：Birgitta Böckeler（2026-05）实测显示，某个 `mappers.ts` 文件在端到端测试下达到 **100% 语句覆盖率**，但运行 Stryker **变异测试** 后竟有 **13 个变异体幸存**——代码虽然被执行过，断言却从未校验其返回值！因此关键业务逻辑必须配「修复前必失败」的反例单测与增量变异测试。
-3. **三态退出码与实跑纪律**：门禁严格输出 `0 = VERIFIED`、`1 = FAILED`、`3 = SKIPPED`；严禁沿用文档里「以前跑过」的输出充数。
+3. **稳定性度量 `pass^k` 与硬性策略下沉**（依据 [τ-bench](docs/90-archive/papers/2024-arxiv-2406-12045-tau-bench.md)）：对关键工作流不能只看 `pass@1`，须评估连续 $k$ 次全部成功的 **`pass^k`** 稳定性（`gpt-4o` 在 `pass^1 >60%` 时 `pass^8` 跌至 `<25%`）；硬性业务限制（如「只能修改一次」）必须编入工具 Schema 或状态机校验，不能只写进提示词。
+4. **三态退出码与实跑纪律**：门禁严格输出 `0 = VERIFIED`、`1 = FAILED`、`3 = SKIPPED`；严禁沿用文档里「以前跑过」的输出充数。
 
 ### 4.2 汇报、停止条件与不可逆安全
 

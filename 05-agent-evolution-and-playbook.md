@@ -1,8 +1,8 @@
 # 05 · Agent 自我迭代理论、ACE Playbook 与技术跟踪
 
-> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
-> 阅读收益（人）：理解 AI Agent 自我改进的前沿学术范式（Reflexion / ACE / DGM），掌握如何防止经验库坍塌，并建立跟随技术前沿持续进化框架的方法。
-> 理论基座：[ACE (ICLR 2026, arXiv:2510.04618)](https://arxiv.org/abs/2510.04618)、[Darwin Gödel Machine (arXiv:2505.22954)](https://arxiv.org/abs/2505.22954)、[ADAS (arXiv:2408.08435)](https://arxiv.org/abs/2408.08435)、[Reflexion (arXiv:2303.11366)](https://arxiv.org/abs/2303.11366)、[Agentic Flywheel](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)。
+> 版本：v3.3 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
+> 阅读收益（人）：理解 AI Agent 自我改进的前沿学术范式（CoALA / Reflexion / ACE / A-Mem / AFlow / DGM），掌握防坍塌增量演进与卡片盒关联记忆实现。
+> 理论基座：[ACE](docs/90-archive/papers/2026-arxiv-2510-04618-ace.md)、[A-Mem](docs/90-archive/papers/2025-arxiv-2502-12110-a-mem.md)、[Darwin Gödel Machine](docs/90-archive/papers/2026-arxiv-2505-22954-darwin-godel-machine.md)、[AFlow](docs/90-archive/papers/2025-arxiv-2410-10762-aflow.md)、[CoALA](docs/90-archive/papers/2024-arxiv-2309-02427-coala.md)、[SWE-smith](docs/90-archive/papers/2025-arxiv-2504-21798-swe-smith.md)。
 
 ---
 
@@ -24,25 +24,27 @@
 1. **简洁偏见（Brevity Bias）**：模型本能追求文字简练，把原本包含关键条件、报错关键字与修复命令的经验压缩成空洞的一句话（丢失可操作性）；
 2. **上下文坍塌（Context Collapse）**：经过多轮整体重写后，旧条目在某一次重构中被静默抹除或合并失真，信息总量陡降。
 
-### ACE 三角色分离 + 确定性 Curator（本仓已内置原型）
+### ACE × A-Mem 三角色分离 + 确定性 Curator（本仓已内置）
+
+融合 [ACE (arXiv:2510.04618)](docs/90-archive/papers/2026-arxiv-2510-04618-ace.md) 与 [A-Mem (arXiv:2502.12110)](docs/90-archive/papers/2025-arxiv-2502-12110-a-mem.md) 卡片盒机制：
 
 ```text
 Generator（真实任务运行与踩坑）
    ↓ 产生执行轨迹与成败反馈
-Reflector（提炼原子经验 Delta + 对既有条目投 helpful / harmful 票）
+Reflector（提炼原子经验 Delta + tags 标签 + 对既有条目投 helpful / harmful 票）
    ↓ 输出结构化 JSON 增量，禁止触碰整个 Playbook 原文
 Curator（确定性脚本 scripts/playbook-curate.mjs，无 LLM 介入）
-   └─ 执行 ADD（分配递增 PB-NNN）/ DEDUP（同症合并）/ VOTE / RETIRE（负分或已传感器化条目迁入 retired[]）
+   └─ 执行 ADD（分配 PB-NNN）/ DEDUP（同症合并）/ LINK（共享标签自动双向互链）/ VOTE / RETIRE
 ```
 
 **常用命令示例**（完整单测见 [scripts/playbook-curate.test.mjs](scripts/playbook-curate.test.mjs)）：
 
 ```bash
-# 按领域增量合入并生成可读 Markdown 视图
+# 按领域增量合入、自动双向连边并生成可读 Markdown 视图
 node scripts/playbook-curate.mjs --playbook playbook.json --delta delta.json --write --markdown docs/playbook.md
 
-# 运行时按领域精准检索 Top-5 高分经验（替代全量读入）
-node scripts/playbook-curate.mjs --query playbook.json --domain api --top 5
+# 运行时按标签精准检索 Top-5，并展开 1-hop 关联经验（替代全量读入）
+node scripts/playbook-curate.mjs --query playbook.json --tag timeout --top 5 --include-linked
 ```
 
 ---
@@ -70,7 +72,7 @@ node scripts/playbook-curate.mjs --query playbook.json --domain api --top 5
 ### 4.2 五级免疫升级优先顺序
 
 1. **首选 · 计算型传感器**：能否变成会失败的 Linter、结构测试、契约检查或反例单测？能则立即工具化。
-2. **次选 · 规则做减法（Pruning）**：已被工具接管、误报过高或无益的条款，标 `DEPRECATED` 一周期后移除。
+2. **次选 · 规则做减法（Pruning）**：已被工具接管、误报过高或被更强模型能力淘汰的旧条款（参见 [Claude Code 2026 可停止的 7 件旧事](docs/90-archive/specs/claude-code-best-practices.md)），标 `DEPRECATED` 一周期后移除。
 3. **第三 · 按需 Skill / 模板**：把高频多步骤流程封装为按需加载 Skill，避免占用常驻上下文。
 4. **第四 · ACE Playbook Delta**：以原子条目增量入库（活跃上限 **≤40 条**，超限按评分与传感器覆盖情况退役至归档区）。
 5. **最后 · 升级 `AGENTS.md`**：仅高危、无法自动化且须每次会话拦截时写入一行硬约束，并同步精简等量旧行（守住 ≤120 行）。

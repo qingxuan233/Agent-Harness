@@ -1,20 +1,20 @@
 # 04 · 项目交付治理、防偏离（Anti-Drift）与传感遥测
 
-> 版本：v3.1 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
-> 阅读收益（人）：掌握如何按风险缩放交付流程、用棘轮机制管理 AI 代码豁免，并通过传感器遥测与 GC 巡检阻止项目架构熵增。
-> 理论基座：Kubernetes KEP、SLSA v1.2、OpenSSF Scorecard、[OpenAI Harness Engineering (GC)](https://openai.com/index/harness-engineering/)、[Maintainability Sensors](https://martinfowler.com/articles/sensors-for-coding-agents.html)。
+> 版本：v3.3 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 架构总纲：[01-harness-architecture.md](01-harness-architecture.md)
+> 阅读收益（人）：掌握如何按 `Probability × Impact × Detectability` 风险矩阵缩放交付与审查力度、用棘轮管理豁免，并通过遥测与 GC 巡检防熵增。
+> 理论基座：[OpenSSF Scorecard & KEP](docs/90-archive/specs/openssf-scorecard-and-kubernetes-kep.md)、[To Vibe or Not to Vibe](docs/90-archive/engineering/2025-09-martinfowler-to-vibe-or-not-to-vibe.md)、[OpenAI Harness Engineering](docs/90-archive/engineering/2026-02-openai-harness-engineering.md)、[Maintainability Sensors](docs/90-archive/engineering/2026-05-martinfowler-maintainability-sensors.md)。
 
 ---
 
-## 1. 风险分级与责任矩阵（按影响缩放流程）
+## 1. 风险分级、动态审查矩阵与责任人
 
-好的治理不是给所有改字体的 PR 都套上十道审批，而是**让流程复杂度严格匹配变更风险**（任何人包括 Agent 可升档，降档须责任人说明依据）：
+好的治理让流程复杂度严格匹配变更风险（任何人包括 Agent 可升档，降档须责任人说明依据），并结合 [To Vibe or Not to Vibe](docs/90-archive/engineering/2025-09-martinfowler-to-vibe-or-not-to-vibe.md) 的三维评估（`Probability × Impact × Detectability`）决定代码审查深度：
 
-| 风险档 | 适用场景 | 最小治理流 |
+| 风险档 | 适用场景（三维特征） | 最小治理流与审查深度 |
 |---|---|---|
-| **L（低）** | 文案、样式、局部内部重构（不改接口/数据/权限/部署） | 任务卡 → 实现 → 门禁验证 → 汇报 |
-| **M（中）** | 新功能、跨模块修改、常规依赖升级、内部可见发布 | 轻量提案（Goals/Non-Goals/Owner/影响面）→ 评审 → 验收 → 发布说明 |
-| **H（高）** | 数据迁移、鉴权隐私、支付财务、外部 API、兼容破坏、生产发布 | 完整提案与风险分析 → 独立/用户验收 → 运行就绪评审 → 回滚演练 → Go/No-Go 签核 |
+| **L（低）** | 常见栈 + 低影响 + 高可发现性（文案、样式、局部重构或有完备单测的原型） | 任务卡 → 实现 → 门禁验证 → 抽检或免逐行审查 |
+| **M（中）** | 新功能、跨模块修改、常规依赖升级、内部可见发布 | 轻量提案（Goals/Non-Goals/Owner/影响面）→ 重点审豁免与边界 → 验收 → 发布说明 |
+| **H（高）** | 高概率/高影响/低可发现性（迁移、鉴权隐私、财务、无测试旧仓、外部 API、发布） | 完整 KEP 式提案 → 独立/SME/用户验收 → 运行就绪 PRR → 回滚演练 → Go/No-Go 签核 |
 
 **最小责任矩阵**（小项目允许一人兼任，但不得填「Agent」或「待定」）：**DRI（结果负责人）**、**技术 Owner（可配合 `CODEOWNERS`）**、**业务/用户验收人（Agent 不可替代）**、**发布/运行 Owner**。
 

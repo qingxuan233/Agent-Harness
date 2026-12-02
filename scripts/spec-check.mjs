@@ -148,12 +148,15 @@ export function runChecks(rootDir) {
     const rel = path.relative(rootDir, filePath).replace(/\\/g, '/');
     const base = path.basename(filePath);
     const isRootStandard = !rel.includes('/') && STANDARD_UPPERCASE_ENTRIES.has(base);
-    if (!isRootStandard && !KEBAB_MD_RE.test(base)) {
-      errors.push(`[NAMING] ${rel}: filename must be lowercase ASCII kebab-case or an exempted root entry`);
+    const isNestedEntry =
+      rel.includes('/') &&
+      (base === 'README.md' || base === 'AGENTS.md' || (/\/skills\/[a-z0-9-]+\/SKILL\.md$/.test(rel) && base === 'SKILL.md'));
+    if (!isRootStandard && !isNestedEntry && !KEBAB_MD_RE.test(base)) {
+      errors.push(`[NAMING] ${rel}: filename must be lowercase ASCII kebab-case or an exempted entry`);
       namingOk = false;
       continue;
     }
-    if (!isRootStandard) {
+    if (!isRootStandard && !isNestedEntry) {
       if (BANNED_STANDALONE_NAMES.has(base)) {
         errors.push(`[NAMING] ${rel}: standalone generic filename "${base}" is forbidden`);
         namingOk = false;
@@ -343,25 +346,108 @@ export function runChecks(rootDir) {
   }
   if (versionOk) passed.push('CHANGELOG window & cross-file version consistency verified');
 
-  // 6. Index coverage: all root .md files (except README.md) must be referenced in README.md
+  // 6. Index coverage: root docs in README.md, archive docs in docs/90-archive/README.md, changelog archives in CHANGELOG.md
   let indexOk = true;
   if (fs.existsSync(readmePath)) {
     const readmeText = fs.readFileSync(readmePath, 'utf8');
-    const readmeTargets = new Set(
-      extractRelativeLinks(readmeText).map((l) => path.basename(l.target.replace(/^<|>$/g, '')))
+    const readmeResolved = new Set(
+      extractRelativeLinks(readmeText).map((l) =>
+        path.relative(rootDir, path.resolve(rootDir, l.target.replace(/^<|>$/g, ''))).replace(/\\/g, '/')
+      )
     );
     const rootMds = mdFiles
       .filter((f) => !path.relative(rootDir, f).includes(path.sep))
       .map((f) => path.basename(f))
       .filter((b) => b !== 'README.md');
     for (const base of rootMds) {
-      if (!readmeTargets.has(base)) {
+      if (!readmeResolved.has(base)) {
         errors.push(`[INDEX] Root document "${base}" is not linked in README.md (orphan doc)`);
         indexOk = false;
       }
     }
+
+    const archiveDir = path.join(rootDir, 'docs', '90-archive');
+    if (fs.existsSync(archiveDir)) {
+      const archiveIndexPath = path.join(archiveDir, 'README.md');
+      if (!fs.existsSync(archiveIndexPath)) {
+        errors.push('[INDEX] Missing docs/90-archive/README.md index');
+        indexOk = false;
+      } else {
+        if (!readmeResolved.has('docs/90-archive/README.md')) {
+          errors.push('[INDEX] docs/90-archive/README.md is not linked in root README.md');
+          indexOk = false;
+        }
+        const archiveIndexText = fs.readFileSync(archiveIndexPath, 'utf8');
+        const archiveResolved = new Set(
+          extractRelativeLinks(archiveIndexText).map((l) =>
+            path.relative(rootDir, path.resolve(archiveDir, l.target.replace(/^<|>$/g, ''))).replace(/\\/g, '/')
+          )
+        );
+        const archiveMds = mdFiles
+          .map((f) => path.relative(rootDir, f).replace(/\\/g, '/'))
+          .filter((rel) => rel.startsWith('docs/90-archive/') && rel !== 'docs/90-archive/README.md');
+        for (const rel of archiveMds) {
+          if (!archiveResolved.has(rel)) {
+            errors.push(`[INDEX] Archived document "${rel}" is not linked in docs/90-archive/README.md (orphan archive)`);
+            indexOk = false;
+          }
+        }
+      }
+    }
+
+    const changelogDir = path.join(rootDir, 'changelog');
+    if (fs.existsSync(changelogDir) && fs.existsSync(changelogPath)) {
+      const chText = fs.readFileSync(changelogPath, 'utf8');
+      const chResolved = new Set(
+        extractRelativeLinks(chText).map((l) =>
+          path.relative(rootDir, path.resolve(rootDir, l.target.replace(/^<|>$/g, ''))).replace(/\\/g, '/')
+        )
+      );
+      const chMds = mdFiles
+        .map((f) => path.relative(rootDir, f).replace(/\\/g, '/'))
+        .filter((rel) => rel.startsWith('changelog/'));
+      for (const rel of chMds) {
+        if (!chResolved.has(rel)) {
+          errors.push(`[INDEX] Changelog archive "${rel}" is not linked in CHANGELOG.md`);
+          indexOk = false;
+        }
+      }
+    }
   }
-  if (indexOk) passed.push('Index coverage (no orphan root documents) verified');
+  if (indexOk) passed.push('Index coverage (root, archive & changelog) verified');
+
+  // 7. Agent Skills specification validation (agentskills.io frontmatter contract when SKILL.md exists)
+  let skillsOk = true;
+  const skillFiles = mdFiles.filter((f) => path.basename(f) === 'SKILL.md');
+  const SKILL_NAME_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  for (const sf of skillFiles) {
+    const rel = path.relative(rootDir, sf).replace(/\\/g, '/');
+    const parentDir = path.basename(path.dirname(sf));
+    const content = fs.readFileSync(sf, 'utf8');
+    const fmMatch = content.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fmMatch) {
+      errors.push(`[SKILL] ${rel}: missing YAML frontmatter (agentskills.io spec)`);
+      skillsOk = false;
+      continue;
+    }
+    const fm = fmMatch[1];
+    const nameMatch = fm.match(/^name:\s*["']?([^"'\r\n]+)["']?/m);
+    const descMatch = fm.match(/^description:\s*["']?([^"'\r\n]+)["']?/m);
+    if (!nameMatch || !SKILL_NAME_RE.test(nameMatch[1].trim()) || nameMatch[1].trim().length > 64) {
+      errors.push(`[SKILL] ${rel}: invalid or missing frontmatter "name"`);
+      skillsOk = false;
+    } else if (nameMatch[1].trim() !== parentDir) {
+      errors.push(`[SKILL] ${rel}: frontmatter name "${nameMatch[1].trim()}" must match directory "${parentDir}"`);
+      skillsOk = false;
+    }
+    if (!descMatch || descMatch[1].trim().length === 0 || descMatch[1].trim().length > 1024) {
+      errors.push(`[SKILL] ${rel}: missing or oversized frontmatter "description"`);
+      skillsOk = false;
+    }
+  }
+  if (skillFiles.length > 0 && skillsOk) {
+    passed.push(`Agent Skills specification verified (${skillFiles.length} skills)`);
+  }
 
   const exitCode = errors.length > 0 ? 1 : 0;
   return { exitCode, errors, warnings, passed };

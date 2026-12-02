@@ -6,15 +6,42 @@
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-12-02
+
+### Added
+
+- 基于 [docs/90-archive/README.md](docs/90-archive/README.md) 42 份一手档案完成系统迭代：
+  - 在 [01-harness-architecture.md](01-harness-architecture.md) 新增「`AGENTS.md` 被动压缩索引 vs 按需 Skills 分工」及「固定分层流水线（Agentless）vs 自主循环」调度表；
+  - 在 [02-context-and-repo-design.md](02-context-and-repo-design.md) 融入 **Brain / Hands / Session 三层解耦**、**凭证绝不进 Sandbox**、**MemGPT 70% 记忆压力预警** 及工具返回值 `concise/detailed` 裁剪准则；
+  - 在 [03-execution-and-verification.md](03-execution-and-verification.md) 引入 Cognition「单线程写克制」+ Anthropic「文件直出防传话」多 Agent 准则，以及 τ-bench **`pass^k` 稳定性度量**；
+  - 在 [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) 将 L/M/H 风险分级与 `Probability × Impact × Detectability` 动态审查矩阵联动。
+- 升级 [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) 至 v1.1（ACE × A-Mem）：支持 `tags`、共享标签自动双向连边、显式 `links` 与 `--include-linked` 多跳检索。
+- 升级 [scripts/spec-check.mjs](scripts/spec-check.mjs)：新增对 `SKILL.md` 开放规范 Frontmatter 的自动校验。
+
+- **验证**：`node scripts/spec-check.mjs`（exit 0）、`node scripts/spec-check.test.mjs`（11/11, exit 0）与 `node scripts/playbook-curate.test.mjs`（6/6, exit 0）。
+
+## [3.2.0] - 2026-12-02
+
+### Added
+
+- 在 [docs/90-archive/README.md](docs/90-archive/README.md) 建立完整的本地知识归档库（不再只挂外链），完整收录共 42 份深度档案：
+  - **前沿学术论文档案**（`docs/90-archive/papers/`，16 篇 + 导图）：ACE (ICLR 2026)、Evaluating AGENTS.md、Darwin Gödel Machine、SWE-smith、Plan-and-Act (ICML 2025)、A-Mem、AFlow (ICLR 2025)、ADAS (ICLR 2025)、OpenHands、Agentless、τ-bench、SWE-agent ACI、CodeAct (ICML 2024)、MemGPT、CoALA (TMLR 2024) 与 Reflexion；
+  - **一线工程团队实战档案**（`docs/90-archive/engineering/`，14 篇）：Anthropic（Scaling Managed Agents / Multi-Agent Research / Writing Tools / 三部曲）、OpenAI Codex Harness、Stripe Minions、LangChain Anatomy、Vercel AGENTS.md vs Skills Evals、Martin Fowler 专栏 5 篇及 Cognition（Don't Build Multi-Agents）；
+  - **开源规范与协议标准原件**（`docs/90-archive/specs/`，11 份）：MCP 架构协议、Agent Skills 规范、Claude Code 2026 最佳实践、12-Factor Agents、GitHub Spec Kit、AGENTS.md 标准、Cline Memory Bank、Cursor Rules & Aider、OpenSSF Scorecard & KEP/SLSA v1.2、Conventional Commits/SemVer 与 Keep a Changelog/Diátaxis/MADR。
+- 吸收 Stripe Minions「最多 2 轮 CI 上限」与 Claude Code 2026「可停止的 7 件旧事」实践，更新至 [03-execution-and-verification.md](03-execution-and-verification.md) 与 [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md)。
+- 升级 [scripts/spec-check.mjs](scripts/spec-check.mjs) 与 [scripts/spec-check.test.mjs](scripts/spec-check.test.mjs)，新增对 `docs/90-archive/` 的零孤儿索引覆盖检查。
+
+### Changed
+
+- 触发首次窗口滚动归档：将 2026-11 的 4 个早期版本（`v1.0.0 ~ v1.3.0`）迁出至 [changelog/2026-11.md](changelog/2026-11.md)，保持主文件仅含近 5 个发布版本。
+
+- **验证**：`node scripts/spec-check.mjs`（exit 0）、`node scripts/spec-check.test.mjs`（exit 0）与 `node scripts/playbook-curate.test.mjs`（exit 0）。
+
 ## [3.1.0] - 2026-12-02
 
 ### Added
 
-- 确立「人类深度学习参考 + Agent 可执行演进」双受众架构：在 [README.md](README.md) 增设人类学习路径与 Agent 执行路径双导航。
-- 充实 [01-harness-architecture.md](01-harness-architecture.md) 至 [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) 的可读性与深度（仍严格 ≤300 行），补充论文实证数据、正反代码/配置/报错对照案例及「技术前沿跟踪四步闭环」。
-- 在 [90-reference-and-templates.md](90-reference-and-templates.md) 新增 `A6 前沿技术与论文评估卡` 模板，方便持续跟踪技术进步并反向迭代本框架。
-
-- **验证**：`node scripts/spec-check.mjs`（exit 0）、`node scripts/spec-check.test.mjs`（exit 0）与 `node scripts/playbook-curate.test.mjs`（exit 0）。
+- 确立「人类深度学习参考 + Agent 可执行演进」双受众架构，补充正反例、实证数据与 `A6 前沿技术评估卡`。
 
 ## [3.0.0] - 2026-12-02
 
@@ -34,34 +61,10 @@
 
 - 引入 `CHANGELOG.md`、根文档边界、Anti-Drift 四防线与门禁脚本 [scripts/spec-check.mjs](scripts/spec-check.mjs)。
 
-## [1.3.0] - 2026-11-13
-
-### Changed
-
-- 确立小写 ASCII kebab-case 命名规范并统一全仓命名与内部引用。
-
-## [1.2.0] - 2026-11-13
-
-### Added
-
-- 补齐风险分级、DRI 矩阵、G0~G7 阶段门、用户验收、发布就绪、兼容、隐私与供应链证明体系。
-
-## [1.1.0] - 2026-11-13
-
-### Added
-
-- 拆分独立执行 SOP，补齐上下文截断检测、提示词治理、Agent 回归、代码评审、分支与安全变更底线。
-
-## [1.0.0] - 2026-11-13
-
-### Added
-
-- 发布《AGENT 通用项目规范》初版（调研底稿归档于 [2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md)）。
-
 ---
 
 ## 历史归档索引
 
 | 归档文件 | 覆盖版本 | 时间跨度 | 状态 |
 |---|---|---|---|
-| *(暂无，当前全部 8 个版本处于窗口上限内；下次发版将触发 v1.0.0 归档至 changelog/)* | — | — | — |
+| [changelog/2026-11.md](changelog/2026-11.md) | `v1.0.0 ~ v1.3.0` | 2026-11-13 | 只读历史归档 |

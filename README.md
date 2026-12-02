@@ -1,6 +1,6 @@
 # Agent-Harness · 人类学习与 Agent 协作的自演进 Harness 体系
 
-> 版本：v3.1 ｜ 更新：2026-12-02 ｜ Agent 协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md)
+> 版本：v3.3 ｜ 更新：2026-12-02 ｜ Agent 协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md) ｜ 知识档案库：[docs/90-archive/README.md](docs/90-archive/README.md)
 
 一套**双受众工程体系**：既作为**人类工程师与架构师的实战参考书**（讲透原理、论文实证与正反例，跟随技术前沿持续进阶），又作为**AI Coding Agent 的可执行工作底座**（极简协议、自动化门禁与防坍塌自我迭代引擎，提升开发效率与交付可靠性）。
 
@@ -55,7 +55,8 @@ node scripts/playbook-curate.test.mjs # ACE Playbook 增量策展单测
 | [03-execution-and-verification.md](03-execution-and-verification.md) | **执行与独立验收**：微循环、Reflexion 自省、变异测试与安全底线 | 日常编码、多 Agent 与验收 |
 | [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) | **交付、防偏离与遥测**：L/M/H、G0~G7、棘轮豁免、传感器遥测与 GC | 项目推进、防腐化与评审 |
 | [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **自我迭代与前沿跟踪**：Reflexion/ACE/DGM 三尺度演进与技术雷达闭环 | 迭代框架与持续跟踪前沿 |
-| [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：A1~A6 模板、版本迁移映射与一手论文/博客链接 | 复制模板与文献溯源 |
+| [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：A1~A6 模板、版本迁移映射与一手文献索引 | 复制模板与文献溯源 |
+| [docs/90-archive/README.md](docs/90-archive/README.md) | **本地知识档案库**（42 份）：17 篇论文/导图 + 14 篇一线工程 + 11 份开源规范协议 | 深度学习、离线查阅与下轮迭代 |
 | [2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md) | **v1.0 初始调研底稿**：早期 5 项目与 12 开源调研原始记录（只读快照） | 仅历史审计溯源 |
 | [scripts/spec-check.mjs](scripts/spec-check.mjs) | **全仓门禁脚本**（配 [反例测试](scripts/spec-check.test.mjs)） | 提交前与 CI 自动运行 |
 | [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE Playbook 策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 增量合并、检索与退役 |

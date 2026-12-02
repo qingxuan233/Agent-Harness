@@ -3,6 +3,7 @@
 > 来源：[arXiv:2503.09572v3](https://arxiv.org/abs/2503.09572) ｜ 作者：Lutfi Eren Erdogan, Nicholas Lee, Sehoon Kim, Amir Gholami 等（ICML 2025）
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手论文摘要与官方信息整理）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/papers/plan-and-act.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心问题与架构设计

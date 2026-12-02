@@ -1,6 +1,6 @@
 # Agent-Harness · 全中文学术级 AI Agent 驾驭框架规范体系
 
-> 版本：v3.4 ｜ 更新：2026-12-02 ｜ 智能体协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md) ｜ 术语表：[06-glossary-and-terminology.md](06-glossary-and-terminology.md) ｜ 档案库：[docs/90-archive/README.md](docs/90-archive/README.md)
+> 版本：v3.5 ｜ 更新：2026-12-02 ｜ 智能体协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md) ｜ 术语表：[06-glossary-and-terminology.md](06-glossary-and-terminology.md) ｜ 档案库：[docs/90-archive/README.md](docs/90-archive/README.md)
 
 一套**双受众全中文工程规范体系**：既作为**中文开发者与架构师的深度学习参考手册**（全仓配备严谨学术中文译文、正反例对照与 [中英术语基准](06-glossary-and-terminology.md)），又作为 **AI 编程智能体的可执行工作底座**（极简协议、自动化门禁与防坍塌自我演进引擎）。
 
@@ -10,7 +10,7 @@
 
 | 面向受众 | 核心目标 | 如何在本项目中达成 |
 |---|---|---|
-| **人类开发者 / 学习者** | 无需翻查晦涩英文，深入理解一线论文实证、架构权衡与前沿演进 | [06 术语基准](06-glossary-and-terminology.md) + `01~05` 全中文精读册 + [42 份汉化一手档案](docs/90-archive/README.md) |
+| **人类开发者 / 学习者** | 无需翻查晦涩英文，深入研读一线论文全文、工程长文与协议原件 | [06 术语基准](06-glossary-and-terminology.md) + `01~05` 精读册 + [48 份完整汉化全文](docs/90-archive/full-texts/README.md)（含 [英文原件](docs/90-archive/originals/README.md)） |
 | **AI 编程智能体** | 极低上下文税接入、严守规范不偏离、可自动校验并安全演进框架 | 56 行精简 [AGENTS.md](AGENTS.md) + [门禁脚本](scripts/spec-check.mjs) + [策略策展引擎](scripts/playbook-curate.mjs) |
 
 **五大核心支柱**：
@@ -29,7 +29,7 @@
 1. **先备术语字典**：遇到英文专业词随时对照 [06-glossary-and-terminology.md](06-glossary-and-terminology.md)（含 40+ 核心术语学术中文译名与释义）。
 2. **按序精读 01 → 05**（每篇约 5 分钟，均 ≤120 行）：
    [01 控制论架构](01-harness-architecture.md) → [02 上下文与文档治理](02-context-and-repo-design.md) → [03 执行与独立验收](03-execution-and-verification.md) → [04 交付与防偏离](04-delivery-and-anti-drift.md) → [05 自我迭代与演进](05-agent-evolution-and-playbook.md)。
-3. **扩展研读一手文献**：前往 [docs/90-archive/README.md](docs/90-archive/README.md) 查阅 42 份全汉化前沿论文、一线工程团队报告与开源协议原件。
+3. **扩展研读一手文献**：摘要速查见 [docs/90-archive/README.md](docs/90-archive/README.md)；系统精读完整论文、工程报告与开源规范正文请进 [完整学术汉化全文库](docs/90-archive/full-texts/README.md)（48 份，另附 64 份英文原件对照）。
 
 ### 路线 B：我是智能体，接手任务或迭代本框架
 
@@ -58,7 +58,7 @@ node scripts/playbook-curate.test.mjs # ACE × A-Mem 策略策展单测
 | [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **自我迭代与技术雷达**：三尺度演进、ACE×A-Mem 互链与前沿四步闭环 | 迭代框架与跟踪前沿 |
 | [06-glossary-and-terminology.md](06-glossary-and-terminology.md) | **中英术语基准**：40+ 核心英文概念的严谨中文学术/工程译名与释义 | 阅读排疑、统一译名口径 |
 | [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：全中文对照 A1~A6 模板、版本迁移映射与一手文献索引 | 复制模板与文献溯源 |
-| [docs/90-archive/README.md](docs/90-archive/README.md) | **本地知识档案库**（42 份汉化版）：17 篇论文 + 14 篇一线工程 + 11 份开源规范 | 深度学习与离线迭代参考 |
+| [docs/90-archive/README.md](docs/90-archive/README.md) | **知识档案库（摘要与全文双层）**：42 份 Agent 用摘要结论 + [48 份人类用完整汉化全文](docs/90-archive/full-texts/README.md) + [64 份英文原件](docs/90-archive/originals/README.md) | Agent 低税检索摘要；人类精读完整全文 |
 | [scripts/spec-check.mjs](scripts/spec-check.mjs) | **全仓门禁脚本**（配 [反例测试](scripts/spec-check.test.mjs)） | 提交前与 CI 自动运行 |
 | [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE × A-Mem 策略策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 增量合并、多跳检索与退役 |
 

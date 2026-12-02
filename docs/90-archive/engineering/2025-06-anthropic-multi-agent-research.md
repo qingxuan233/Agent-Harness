@@ -3,6 +3,7 @@
 > 来源：[Anthropic Engineering: How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)
 > 作者：Jeremy Hadfield, Barry Zhang, Daniel Ford 等 ｜ 日期：2025-06-13 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/anthropic-multi-agent-research.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 什么时候多 Agent 真正值得用（与 Cognition 互补边界）

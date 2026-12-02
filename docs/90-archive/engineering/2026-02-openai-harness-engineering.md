@@ -3,6 +3,7 @@
 > 来源：[OpenAI Engineering: Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)
 > 作者：Ryan Lopopolo ｜ 日期：2026-02-11 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/openai-harness-engineering.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 实验规模与核心约束

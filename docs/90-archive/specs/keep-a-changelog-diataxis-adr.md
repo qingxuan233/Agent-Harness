@@ -3,6 +3,7 @@
 > 来源：[Keep a Changelog v1.1.0](https://keepachangelog.com/en/1.1.0/) ｜ [Diátaxis](https://diataxis.fr/) ｜ [ADR & MADR Template](https://adr.github.io/)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官网与 MADR 原件严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/keep-a-changelog-v1-1-0.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. Keep a Changelog v1.1.0（变更日志撰写规范）

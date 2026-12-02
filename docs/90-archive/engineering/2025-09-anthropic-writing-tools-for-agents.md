@@ -3,6 +3,7 @@
 > 来源：[Anthropic Engineering: Writing effective tools for agents — with agents](https://www.anthropic.com/research/writing-tools-for-agents)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/anthropic-writing-tools-for-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 范式转换：工具是「确定性系统 × 非确定性 Agent」之间的契约

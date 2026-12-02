@@ -3,6 +3,7 @@
 > 来源：[Building effective agents](https://www.anthropic.com/research/building-effective-agents) ｜ [Effective context engineering](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) ｜ [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/anthropic-building-effective-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. Workflows vs Agents 与五种基础编排模式

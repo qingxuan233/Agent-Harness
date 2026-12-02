@@ -3,6 +3,7 @@
 > 来源：[Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0.0/) ｜ [Semantic Versioning v2.0.0](https://semver.org/)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官网规范严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/conventional-commits-v1-0-0.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. Conventional Commits v1.0.0 语法与语义映射

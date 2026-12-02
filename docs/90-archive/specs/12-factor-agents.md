@@ -3,6 +3,7 @@
 > 来源：[humanlayer/12-factor-agents](https://github.com/humanlayer/12-factor-agents) ｜ 作者：Dex Horthy
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手 GitHub 仓库与 12 篇正文章节严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/12-factor-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 核心工程判断

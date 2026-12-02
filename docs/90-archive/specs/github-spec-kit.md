@@ -3,6 +3,7 @@
 > 来源：[github/spec-kit](https://github.com/github/spec-kit)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手 GitHub README 严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/github-spec-kit.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心定位与三类独立工作流入口

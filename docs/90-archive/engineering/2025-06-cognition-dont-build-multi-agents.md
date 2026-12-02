@@ -3,6 +3,7 @@
 > 来源：[Cognition Blog: Don't Build Multi-Agents](https://cognition.ai/blog/dont-build-multi-agents)
 > 作者：Walden Yan ｜ 日期：2025-06-12 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/cognition-dont-build-multi-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心警告：多 Agent 并行写协作的脆弱性

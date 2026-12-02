@@ -3,6 +3,7 @@
 > 来源：Birgitta Böckeler — [Harness engineering for coding agent users (2026-04-02)](https://martinfowler.com/articles/harness-engineering.html) ｜ [Context Engineering for Coding Agents (2026-02-05)](https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/martinfowler-harness-engineering.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 上下文工程的剖析与「控制幻觉」警示

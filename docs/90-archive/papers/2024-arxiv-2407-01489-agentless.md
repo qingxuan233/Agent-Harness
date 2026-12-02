@@ -3,6 +3,7 @@
 > 来源：[arXiv:2407.01489v1](https://arxiv.org/abs/2407.01489) ｜ 作者：Chunqiu Steven Xia, Yinlin Deng, Soren Dunn, Lingming Zhang（2024）
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手论文 HTML 原文整理）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/papers/agentless-swe.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心反直觉结论：不是所有任务都需要自主循环 Agent

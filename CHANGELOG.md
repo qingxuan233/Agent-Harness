@@ -6,6 +6,22 @@
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-02
+
+### Added
+
+- 建立「摘要给智能体、全文给人类」的双层知识档案架构：
+  - 新增 [docs/90-archive/full-texts/README.md](docs/90-archive/full-texts/README.md)，完整归档 **48 份学术级中文全文译本**（覆盖 16 篇前沿论文主体与实验表格、16 篇一线工程团队实战长文及 15 份开源规范与协议标准全文），所有文件严格控制在 `<64KB`；
+  - 新增 [docs/90-archive/originals/README.md](docs/90-archive/originals/README.md)，留存 **64 份干净英文一手原件文本分片** 供学术溯源核查。
+- 为 `docs/90-archive/{papers,engineering,specs}/` 全部 42 份摘要与结论文件补全指向对应完整汉化全文的直达链接。
+
+### Changed
+
+- 升级 [AGENTS.md](AGENTS.md) 阅读预算条款：明确智能体迭代检索优先读取 `docs/90-archive/` 摘要层（2~4KB），默认不将 `full-texts/` 与 `originals/` 载入上下文。
+- 升级 [scripts/spec-check.mjs](scripts/spec-check.mjs)，支持对 `full-texts/` 与 `originals/` 子索引的分层零孤儿覆盖校验。
+
+- **验证**：`node scripts/spec-check.mjs`（exit 0，168 个文件、434 条相对链接全过）、`node scripts/spec-check.test.mjs`（11/11, exit 0）与 `node scripts/playbook-curate.test.mjs`（6/6, exit 0）。
+
 ## [3.4.0] - 2026-12-02
 
 ### Added
@@ -69,22 +85,11 @@
 
 - **BREAKING**：重整为 `01~05` 五册架构，引入 Why/How 双环、Reflexion 内环、棘轮与传感器遥测、ACE/DGM 三尺度自演进及可执行策展引擎 [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs)。
 
-## [2.0.0] - 2026-12-02
-
-### Added & Changed
-
-- **BREAKING**：按控制论四象限与实证研究拆分 v1.x 巨石文档，收紧 `AGENTS.md` 至 ≤120 行非显性增量，引入模型×风险成本调度与独立验收。
-
-## [1.4.0] - 2026-12-02
-
-### Added & Changed
-
-- 引入 `CHANGELOG.md`、根文档边界、Anti-Drift 四防线与门禁脚本 [scripts/spec-check.mjs](scripts/spec-check.mjs)。
-
 ---
 
 ## 历史归档索引
 
 | 归档文件 | 覆盖版本 | 时间跨度 | 状态 |
 |---|---|---|---|
+| [changelog/2026-12-foundation.md](changelog/2026-12-foundation.md) | `v1.4.0 ~ v2.0.0` | 2026-12-02 | 只读历史归档 |
 | [changelog/2026-11.md](changelog/2026-11.md) | `v1.0.0 ~ v1.3.0` | 2026-11-13 | 只读历史归档 |

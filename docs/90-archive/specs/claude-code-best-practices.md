@@ -3,6 +3,7 @@
 > 来源：[Anthropic Claude Code Best Practices](https://code.claude.com/docs/en/best-practices)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于 2026 年官方最新文档严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/claude-code-best-practices.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心三分：告知不可见事实、配备可跑检查、强制零例外规则

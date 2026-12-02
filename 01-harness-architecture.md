@@ -1,6 +1,6 @@
 # 01 · Harness 控制论架构与第一性原理
 
-> 版本：v3.4 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 术语基准：[06-glossary-and-terminology.md](06-glossary-and-terminology.md)
+> 版本：v3.5 ｜ 更新：2026-12-02 ｜ 上级索引：[README.md](README.md) ｜ 术语基准：[06-glossary-and-terminology.md](06-glossary-and-terminology.md)
 > 阅读收益（人）：建立 `Agent = Model + Harness`（智能体 = 基础模型 + 驾驭框架）的控制论工程直觉，理解为何纯靠提示词不可靠，以及如何按模型能力与任务风险设计低成本、高可靠的工程框架。
 
 ---

@@ -3,6 +3,7 @@
 > 来源：[Kief Morris: Humans and Agents in Software Engineering Loops (2026-03-04)](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/martinfowler-humans-and-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心模型：Why Loop 与 How Loop

@@ -3,6 +3,7 @@
 > 来源：[arXiv:2505.22954v3](https://arxiv.org/abs/2505.22954) ｜ 作者：Jenny Zhang, Shengran Hu, Cong Lu, Robert Lange, Jeff Clune（2025/2026）
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手论文 HTML 原文整理）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/papers/darwin-godel-machine.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心思想：从理论 Gödel Machine 到实证演化档案

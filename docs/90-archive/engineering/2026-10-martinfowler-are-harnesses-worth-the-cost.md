@@ -3,6 +3,7 @@
 > 来源：[Naresh Jain: Are Harnesses Worth the Cost? (2026-10-13)](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/martinfowler-are-harnesses-worth-the-cost.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 实验设计：隔离双环对比（10 次独立运行 × 178 项外环验收）

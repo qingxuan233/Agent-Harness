@@ -3,6 +3,7 @@
 > 来源：[Anthropic Engineering: Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/engineering/managed-agents)
 > 作者：Lance Martin, Gabe Cemaj, Michael Cohen ｜ 日期：2026-04-08 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/anthropic-scaling-managed-agents.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心警示：Harness 假设会过期，且「别把组件养成了宠物」

@@ -3,6 +3,7 @@
 > 来源：[Stripe Dev Blog: Minions — Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)
 > 作者：Alistair Gray ｜ 日期：2026-02-09 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/stripe-minions.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 业务背景：高赌注存量巨型仓库

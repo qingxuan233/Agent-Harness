@@ -3,6 +3,7 @@
 > 来源：[Vercel Blog: AGENTS.md outperforms skills in our agent evals](https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals)
 > 作者：Jude Gao ｜ 日期：2026-01-27 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/vercel-agents-md-evals.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 评测背景：解决模型训练数据滞后的新版 API 陷阱

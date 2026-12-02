@@ -3,6 +3,7 @@
 > 来源：[Cursor Rules Docs](https://cursor.com/docs/rules) ｜ [Aider Conventions Docs](https://aider.chat/docs/usage/conventions.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官方文档严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/cursor-rules.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. Cursor Rules 四种触发模式与反模式清单

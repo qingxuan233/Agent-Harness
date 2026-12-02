@@ -3,6 +3,7 @@
 > 来源：[agents.md](https://agents.md/) ｜ [agentsmd/agents.md](https://github.com/agentsmd/agents.md)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官网与仓库 README 整理）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/agents-md-standard.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 标准定位与行业治理

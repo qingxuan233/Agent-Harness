@@ -3,6 +3,7 @@
 > 来源：[OpenSSF Scorecard Checks](https://github.com/ossf/scorecard/blob/main/docs/checks.md) ｜ [Kubernetes KEP Template](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md) ｜ [SLSA v1.2](https://slsa.dev/spec/v1.2/requirements)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手 GitHub 原件与官网严谨汉化）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/specs/openssf-scorecard-checks.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. OpenSSF Scorecard 20 项供应链安全检查清单（完整汉化对照）

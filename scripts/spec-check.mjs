@@ -386,11 +386,50 @@ export function runChecks(rootDir) {
         );
         const archiveMds = mdFiles
           .map((f) => path.relative(rootDir, f).replace(/\\/g, '/'))
-          .filter((rel) => rel.startsWith('docs/90-archive/') && rel !== 'docs/90-archive/README.md');
+          .filter(
+            (rel) =>
+              rel.startsWith('docs/90-archive/') &&
+              rel !== 'docs/90-archive/README.md' &&
+              !rel.startsWith('docs/90-archive/full-texts/') &&
+              !rel.startsWith('docs/90-archive/originals/')
+          );
         for (const rel of archiveMds) {
           if (!archiveResolved.has(rel)) {
             errors.push(`[INDEX] Archived document "${rel}" is not linked in docs/90-archive/README.md (orphan archive)`);
             indexOk = false;
+          }
+        }
+
+        // Hierarchical sub-index coverage for full-texts/ and originals/
+        for (const sub of ['full-texts', 'originals']) {
+          const subDir = path.join(archiveDir, sub);
+          if (fs.existsSync(subDir)) {
+            const subIndexRel = `docs/90-archive/${sub}/README.md`;
+            const subIndexPath = path.join(subDir, 'README.md');
+            if (!fs.existsSync(subIndexPath)) {
+              errors.push(`[INDEX] Missing ${subIndexRel} sub-index`);
+              indexOk = false;
+            } else {
+              if (!archiveResolved.has(subIndexRel)) {
+                errors.push(`[INDEX] ${subIndexRel} is not linked in docs/90-archive/README.md`);
+                indexOk = false;
+              }
+              const subText = fs.readFileSync(subIndexPath, 'utf8');
+              const subResolved = new Set(
+                extractRelativeLinks(subText).map((l) =>
+                  path.relative(rootDir, path.resolve(subDir, l.target.replace(/^<|>$/g, ''))).replace(/\\/g, '/')
+                )
+              );
+              const subMds = mdFiles
+                .map((f) => path.relative(rootDir, f).replace(/\\/g, '/'))
+                .filter((rel) => rel.startsWith(`docs/90-archive/${sub}/`) && rel !== subIndexRel);
+              for (const rel of subMds) {
+                if (!subResolved.has(rel)) {
+                  errors.push(`[INDEX] Sub-archive "${rel}" is not linked in ${subIndexRel} (orphan archive)`);
+                  indexOk = false;
+                }
+              }
+            }
           }
         }
       }

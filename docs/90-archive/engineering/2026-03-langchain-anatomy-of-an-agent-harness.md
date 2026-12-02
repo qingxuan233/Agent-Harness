@@ -3,6 +3,7 @@
 > 来源：[LangChain Blog: The Anatomy of an Agent Harness](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 > 作者：Vivek Trivedy ｜ 日期：2026-03-10 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/langchain-anatomy-of-an-agent-harness.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 第一性原理定义：`Agent = Model + Harness`

@@ -3,6 +3,7 @@
 > 来源：[Birgitta Böckeler: Maintainability sensors for coding agents (2026-05-27)](https://martinfowler.com/articles/sensors-for-coding-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/engineering/martinfowler-maintainability-sensors.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 实战背景：零 Guides、全靠 Sensors 能走多远

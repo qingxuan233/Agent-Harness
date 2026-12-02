@@ -3,6 +3,7 @@
 > 来源：[arXiv:2303.11366v4](https://arxiv.org/abs/2303.11366) ｜ 作者：Noah Shinn, Federico Cassano, Karthik Narasimhan, Shunyu Yao 等（2023）
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手论文 HTML 原文整理）
 
+> 完整全文（人类精读）：[完整学术汉化全文](../full-texts/papers/reflexion-verbal-rl.md) ｜ 本页定位：精炼摘要与结论（供智能体快速检索迭代）
 ---
 
 ## 1. 核心架构：三角色闭环 + 有界情景记忆

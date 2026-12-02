@@ -1,4 +1,4 @@
-# 工程实践档案 · Martin Fowler 专栏: Are Harnesses Worth the Cost? (成本经济学实验)
+# 工程实践档案 · Martin Fowler 专栏：驾驭框架值得付出算力成本吗？（成本经济学对照实验）
 
 > 来源：[Naresh Jain: Are Harnesses Worth the Cost? (2026-10-13)](https://martinfowler.com/articles/are-harnesses-worth-the-cost.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案

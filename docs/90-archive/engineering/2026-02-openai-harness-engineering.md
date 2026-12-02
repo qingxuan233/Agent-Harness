@@ -1,4 +1,4 @@
-# 工程实践档案 · OpenAI: Harness Engineering (百万行零手写代码实战)
+# 工程实践档案 · OpenAI 驾驭工程：智能体优先时代的大规模 Codex 实战（百万行零手写代码）
 
 > 来源：[OpenAI Engineering: Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering/)
 > 作者：Ryan Lopopolo ｜ 日期：2026-02-11 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案

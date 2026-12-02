@@ -1,44 +1,45 @@
-# Agent-Harness · 人类学习与 Agent 协作的自演进 Harness 体系
+# Agent-Harness · 全中文学术级 AI Agent 驾驭框架规范体系
 
-> 版本：v3.3 ｜ 更新：2026-12-02 ｜ Agent 协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md) ｜ 知识档案库：[docs/90-archive/README.md](docs/90-archive/README.md)
+> 版本：v3.4 ｜ 更新：2026-12-02 ｜ 智能体协议：[AGENTS.md](AGENTS.md) ｜ 变更日志：[CHANGELOG.md](CHANGELOG.md) ｜ 术语表：[06-glossary-and-terminology.md](06-glossary-and-terminology.md) ｜ 档案库：[docs/90-archive/README.md](docs/90-archive/README.md)
 
-一套**双受众工程体系**：既作为**人类工程师与架构师的实战参考书**（讲透原理、论文实证与正反例，跟随技术前沿持续进阶），又作为**AI Coding Agent 的可执行工作底座**（极简协议、自动化门禁与防坍塌自我迭代引擎，提升开发效率与交付可靠性）。
+一套**双受众全中文工程规范体系**：既作为**中文开发者与架构师的深度学习参考手册**（全仓配备严谨学术中文译文、正反例对照与 [中英术语基准](06-glossary-and-terminology.md)），又作为 **AI 编程智能体的可执行工作底座**（极简协议、自动化门禁与防坍塌自我演进引擎）。
 
 ---
 
-## 1. 双重视角定位与核心理论
+## 1. 双重视角定位与五大理论支柱
 
 | 面向受众 | 核心目标 | 如何在本项目中达成 |
 |---|---|---|
-| **人类开发者 / 学习者** | 理解底层原理、看懂正反例、跟随论文与一线团队演进提升能力 | 每册分册控制在 120~200 行可读篇幅，含第一性原理、论文实证数据、正反代码对照与 [前沿跟踪方法](05-agent-evolution-and-playbook.md) |
-| **AI Coding Agent** | 极低上下文税接入、不偏离规范、可自检且能安全迭代既有框架 | L0 [AGENTS.md](AGENTS.md) 仅 54 行非显性硬约束 + [spec-check.mjs](scripts/spec-check.mjs) 门禁 + [playbook-curate.mjs](scripts/playbook-curate.mjs) 增量策展 |
+| **人类开发者 / 学习者** | 无需翻查晦涩英文，深入理解一线论文实证、架构权衡与前沿演进 | [06 术语基准](06-glossary-and-terminology.md) + `01~05` 全中文精读册 + [42 份汉化一手档案](docs/90-archive/README.md) |
+| **AI 编程智能体** | 极低上下文税接入、严守规范不偏离、可自动校验并安全演进框架 | 56 行精简 [AGENTS.md](AGENTS.md) + [门禁脚本](scripts/spec-check.mjs) + [策略策展引擎](scripts/playbook-curate.mjs) |
 
-**五大理论支柱**（溯源见 [90-reference-and-templates.md](90-reference-and-templates.md) 附录 C）：
-1. **Human ON the Loop 双环控制论**：人类主导 Why Loop，把每次 Agent 失误转化为 Harness 的永久升级。
-2. **Guides × Sensors & 模型分档成本调度**：计算型传感器优先于文本说教；Frontier 模型用终局独立门禁省去 10 倍内环开销，轻量模型靠连续内环传感达 100% 可靠。
-3. **环境可驾驭性（ACI）与最小 `AGENTS.md`**：剥离目录百科（省去 >20% 推理成本税），提供自修正报错提示与可查询传感器 CLI。
-4. **独立验收、棘轮与 GC 熵减**：破除覆盖率幻觉与自测幻觉，通过可审计行级豁免、传感器遥测与周期巡检防架构腐化。
-5. **Reflexion / ACE / DGM 三尺度自演进**：有界内环反思 + 防 Brevity Bias 与 Context Collapse 的增量 Playbook + 非退化飞轮准入。
+**五大核心支柱**：
+1. **环上治理双环控制论**：人类主导价值环（Why Loop），站在实现环（How Loop）之上持续升级驾驭框架（Harness）。
+2. **前馈 × 反馈控制矩阵与成本调度**：计算型传感器优先于文本说教；常规任务用固定流水线，旗舰模型用终局独立门禁，轻量模型用连续内环传感。
+3. **高可驾驭代码库（ACI）与运行时解耦**：采用「决策大脑 / 执行手脚 / 持久会话日志」三层解耦，凭证绝不进入沙箱，70% 上下文先落盘再压缩。
+4. **独立验收、棘轮与熵减巡检**：破除单次命中率（`pass@1`）与覆盖率幻觉，引入连续稳定率（`pass^k`）、变异测试与动态三维审查矩阵。
+5. **三尺度自我演进（Reflexion × ACE × A-Mem × DGM）**：任务内结构化反思 + 防上下文坍塌的卡片盒双向互链策略库 + 沙箱非退化准入。
 
 ---
 
 ## 2. 双路线快速上手
 
-### 路线 A：我是人类，想系统学习并引入自己项目
+### 路线 A：我是人类学习者，想系统掌握并引入项目
 
-1. **按顺序精读 01 → 05**（每篇约 5 分钟，有原理、正反例与实证数据）：
-   [01 架构原理](01-harness-architecture.md) → [02 上下文与文档治理](02-context-and-repo-design.md) → [03 执行与独立验收](03-execution-and-verification.md) → [04 交付与防偏离](04-delivery-and-anti-drift.md) → [05 Agent 自我迭代](05-agent-evolution-and-playbook.md)。
-2. **取用模板与工具**：从 [90-reference-and-templates.md](90-reference-and-templates.md) 复制最小骨架，并把 `scripts/` 接入自己仓库的 CI 或 `pre-commit`。
+1. **先备术语字典**：遇到英文专业词随时对照 [06-glossary-and-terminology.md](06-glossary-and-terminology.md)（含 40+ 核心术语学术中文译名与释义）。
+2. **按序精读 01 → 05**（每篇约 5 分钟，均 ≤120 行）：
+   [01 控制论架构](01-harness-architecture.md) → [02 上下文与文档治理](02-context-and-repo-design.md) → [03 执行与独立验收](03-execution-and-verification.md) → [04 交付与防偏离](04-delivery-and-anti-drift.md) → [05 自我迭代与演进](05-agent-evolution-and-playbook.md)。
+3. **扩展研读一手文献**：前往 [docs/90-archive/README.md](docs/90-archive/README.md) 查阅 42 份全汉化前沿论文、一线工程团队报告与开源协议原件。
 
-### 路线 B：我是 Agent，接手任务或迭代规范框架
+### 路线 B：我是智能体，接手任务或迭代本框架
 
-1. 首读 [AGENTS.md](AGENTS.md) 掌握权威顺序与操作边界；按需精读 `01~05` 对应章节（全仓单篇均 ≤300 行）。
-2. 提交任何修改前运行全量门禁与单测：
+1. 首读 [AGENTS.md](AGENTS.md) 掌握权威裁决顺序与压缩路由；
+2. 提交任何修改前必须运行全量确定性门禁与单元测试（均须返回退出码 `0`）：
 
 ```bash
-node scripts/spec-check.mjs          # 全仓一致性门禁（0=VERIFIED / 1=FAILED / 3=SKIPPED）
-node scripts/spec-check.test.mjs     # 门禁反例自测套件
-node scripts/playbook-curate.test.mjs # ACE Playbook 增量策展单测
+node scripts/spec-check.mjs           # 全仓一致性门禁（0=已验证 / 1=失败 / 3=跳过）
+node scripts/spec-check.test.mjs      # 门禁反例自测套件
+node scripts/playbook-curate.test.mjs # ACE × A-Mem 策略策展单测
 ```
 
 ---
@@ -47,23 +48,24 @@ node scripts/playbook-curate.test.mjs # ACE Playbook 增量策展单测
 
 | 文件 | 定位与职责 | 适用读者/场景 |
 |---|---|---|
-| `README.md`（本文件） | **双路线总入口**：理论总览、学习路线与全仓导航 | 初次访问、选读路线 |
-| [AGENTS.md](AGENTS.md) | **Agent 运行协议**（≤120 行）：非显性约束、退出码契约与机器摘要 | Agent 每次接手任务首读 |
-| [CHANGELOG.md](CHANGELOG.md) | **版本演进契约**：`[Unreleased]` 与近 8 版发布/迁移记录 | 跟踪迭代与同步升级 |
-| [01-harness-architecture.md](01-harness-architecture.md) | **控制论与经济学**：Why/How 双环、2×2 矩阵、成本调度与不变量 | 理解底层原理与裁决冲突 |
-| [02-context-and-repo-design.md](02-context-and-repo-design.md) | **环境与文档治理**：Goldilocks 海拔、ACI 报错与 CLI、根文档边界与归档 | 改造代码库与防文档膨胀 |
-| [03-execution-and-verification.md](03-execution-and-verification.md) | **执行与独立验收**：微循环、Reflexion 自省、变异测试与安全底线 | 日常编码、多 Agent 与验收 |
-| [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) | **交付、防偏离与遥测**：L/M/H、G0~G7、棘轮豁免、传感器遥测与 GC | 项目推进、防腐化与评审 |
-| [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **自我迭代与前沿跟踪**：Reflexion/ACE/DGM 三尺度演进与技术雷达闭环 | 迭代框架与持续跟踪前沿 |
-| [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：A1~A6 模板、版本迁移映射与一手文献索引 | 复制模板与文献溯源 |
-| [docs/90-archive/README.md](docs/90-archive/README.md) | **本地知识档案库**（42 份）：17 篇论文/导图 + 14 篇一线工程 + 11 份开源规范协议 | 深度学习、离线查阅与下轮迭代 |
+| `README.md`（本文件） | **双路线总入口**：核心支柱、学习路线与全仓导航 | 初次访问、选读路线 |
+| [AGENTS.md](AGENTS.md) | **智能体协议**（≤120 行）：非显性约束、退出码契约与机器摘要 | 智能体接手任务首读 |
+| [CHANGELOG.md](CHANGELOG.md) | **版本演进契约**：待发布区与近 8 版发布/归档索引 | 跟踪迭代与同步升级 |
+| [01-harness-architecture.md](01-harness-architecture.md) | **控制论与经济学**：双环控制、2×2 矩阵、固定流与模型成本调度 | 理解底层原理与裁决冲突 |
+| [02-context-and-repo-design.md](02-context-and-repo-design.md) | **环境与文档治理**：ACI 报错、三层解耦、70% 预警、职责边界与滚动归档 | 改造代码库与防文档膨胀 |
+| [03-execution-and-verification.md](03-execution-and-verification.md) | **执行与独立验收**：微循环、反思内环、多智能体克制、`pass^k` 与安全底线 | 日常编码、协作与验收 |
+| [04-delivery-and-anti-drift.md](04-delivery-and-anti-drift.md) | **交付、防偏离与遥测**：三维审查矩阵、阶段门、棘轮豁免、传感器遥测与 GC | 项目推进、防腐化与评审 |
+| [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **自我迭代与技术雷达**：三尺度演进、ACE×A-Mem 互链与前沿四步闭环 | 迭代框架与跟踪前沿 |
+| [06-glossary-and-terminology.md](06-glossary-and-terminology.md) | **中英术语基准**：40+ 核心英文概念的严谨中文学术/工程译名与释义 | 阅读排疑、统一译名口径 |
+| [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：全中文对照 A1~A6 模板、版本迁移映射与一手文献索引 | 复制模板与文献溯源 |
+| [docs/90-archive/README.md](docs/90-archive/README.md) | **本地知识档案库**（42 份汉化版）：17 篇论文 + 14 篇一线工程 + 11 份开源规范 | 深度学习与离线迭代参考 |
 | [scripts/spec-check.mjs](scripts/spec-check.mjs) | **全仓门禁脚本**（配 [反例测试](scripts/spec-check.test.mjs)） | 提交前与 CI 自动运行 |
-| [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE Playbook 策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 增量合并、检索与退役 |
+| [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE × A-Mem 策略策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 增量合并、多跳检索与退役 |
 
 ---
 
 ## 4. 维护红线
 
-1. 任何版本升级须同步 `README.md`、`AGENTS.md`、`01-harness-architecture.md`、`02~05`、`90` 与 `CHANGELOG.md`。
-2. 严禁引入装饰性 emoji、Markdown `#anchor` 链接、本机绝对路径、未入索引的孤儿文件或超过 300 行的活跃规范文件。
-3. 提交前必须通过全部三项校验脚本（均返回 exit 0）。
+1. 任何版本升级须同步 `README.md`、`AGENTS.md`、`01-harness-architecture.md` 与 `CHANGELOG.md`。
+2. 全仓中英术语译名以 [06-glossary-and-terminology.md](06-glossary-and-terminology.md) 为唯一权威口径。
+3. 严禁引入装饰性 emoji、Markdown `#anchor` 链接、本机绝对路径、未入索引的孤儿文件或超过 300 行的活跃规范文件。

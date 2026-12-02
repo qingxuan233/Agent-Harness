@@ -1,4 +1,4 @@
-# 工程实践档案 · Martin Fowler 专栏: Humans ON the Loop & Agentic Flywheel
+# 工程实践档案 · Martin Fowler 专栏：软件工程循环中的人类与智能体（环上治理与自驱飞轮）
 
 > 来源：[Kief Morris: Humans and Agents in Software Engineering Loops (2026-03-04)](https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案

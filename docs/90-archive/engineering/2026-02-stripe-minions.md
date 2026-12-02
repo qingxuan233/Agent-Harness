@@ -1,4 +1,4 @@
-# 工程实践档案 · Stripe: Minions (每周千个无人值守 PR 的端到端 Agent)
+# 工程实践档案 · Stripe Minions：每周合并千余个 PR 的端到端无人值守编码智能体
 
 > 来源：[Stripe Dev Blog: Minions — Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents)
 > 作者：Alistair Gray ｜ 日期：2026-02-09 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案

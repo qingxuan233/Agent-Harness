@@ -1,38 +1,40 @@
-# 开源规范档案 · Agent Skills 开放格式规范
+# 开源规范档案 · Agent Skills（智能体技能）开放格式规范
 
 > 来源：[Agent Skills Specification](https://agentskills.io/specification)
-> 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官方规范整理）
+> 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手官方规范严谨汉化）
 
 ---
 
-## 1. 标准目录结构与渐进披露设计
+## 1. 标准目录结构与渐进披露机制
 
-一个 Skill 本质是一个自包含目录，至少包含一份带 YAML Frontmatter 的 `SKILL.md`：
+在开放技能标准中，一个「技能（Skill）」是一个自包含目录，至少包含一份带有 YAML 前置元数据（Frontmatter）的 `SKILL.md` 说明文件：
 
 ```text
-skill-name/
-├── SKILL.md          # 必需：YAML 元数据 + Markdown 执行手册
-├── scripts/          # 可选：可执行脚本（Python/Bash/JS），带明确错误引导
-├── references/       # 可选：按需读取的参考文档（REFERENCE.md、领域规则）
-└── assets/           # 可选：静态模板与配置资源
+skill-name/                 # 技能目录（小写 ASCII 连字符命名）
+├── SKILL.md                # 必需：YAML 元数据 + Markdown 分步执行指令
+├── scripts/                # 可选：可执行辅助脚本（Python/Bash/JS），附带清晰报错指引
+├── references/             # 可选：按需加载的参考资料（技术规范、表单模板、领域手册）
+└── assets/                 # 可选：静态模板、配置样例与资源文件
 ```
 
-**渐进披露机制**：会话启动仅常驻加载轻量 `name` 与 `description`；模型决定激活 Skill 后才读入 `SKILL.md` 正文；`references/` 下的细则按需延迟读取，避免启动上下文过载。
+**渐进披露机制（Progressive Disclosure）**：会话初始化时，运行宿主仅将轻量级的 `name` 与 `description` 注入模型上下文；仅当模型判断当前任务匹配某项技能时，才按需读入完整 `SKILL.md` 正文；`references/` 下的大篇幅细节则在执行阶段按需分片拉取，从而最大限度缓解上下文腐化（Context Rot）。
 
 ---
 
-## 2. `SKILL.md` Frontmatter 校验字段规范
+## 2. `SKILL.md` 前置元数据校验字段规范
 
-| 字段 | 必需 | 严格格式约束 |
+| 字段名 | 是否必需 | 严谨格式与校验约束 |
 |---|---|---|
-| `name` | 是 | 1~64 字符；仅允许小写字母 `a-z`、数字 `0-9` 与单连字符 `-`；不得以 `-` 开头/结尾或含 `--`；**必须与父目录名完全一致** |
-| `description` | 是 | 1~1024 字符非空；必须同时写清「做什么」与「何时使用（含触发关键词）」 |
-| `license` | 否 | 简短许可证标识或附带许可证文件名 |
-| `compatibility` | 否 | ≤500 字符；仅在有特殊环境依赖（如 Python 3.14+、Docker、联网需求）时填写 |
-| `metadata` | 否 | 任意字符串键值对映射（author、version 等） |
-| `allowed-tools` | 否 | 实验性字段：空格分隔的预批准工具列表（如 `Bash(git:*) Read`） |
+| `name`（技能标识） | **是** | 长度 1~64 字符；仅允许小写英文字母 `a-z`、数字 `0-9` 与单连字符 `-`；禁止以 `-` 开头或结尾，禁止连续 `--`；**必须与父目录名完全一致** |
+| `description`（触发描述） | **是** | 长度 1~1024 字符且非空；必须同时明确描述**「该技能能做什么」**与**「何时应当调用它（含具体关键词）」** |
+| `license`（许可证） | 否 | 简短声明许可证标识或指向附带许可证文件 |
+| `compatibility`（兼容环境） | 否 | 长度 ≤500 字符；仅在存在特定运行依赖（如 Python 版本、Docker、联网权限）时填写 |
+| `metadata`（扩展元数据） | 否 | 任意字符串键值对映射（如作者 `author`、版本号 `version`） |
+| `allowed-tools`（预授权工具） | 否 | 实验性字段：以空格分隔的免审批工具白名单（如 `Bash(git:*) Read`） |
 
-### `description` 写作正反例
+### `description` 编写正反例对照
 
-- **反例**：`description: Helps with PDFs.`（缺少使用时机与具体动作关键词，模型极易漏触发）
-- **正例**：`description: Extracts text and tables from PDF files, fills PDF forms, and merges multiple PDFs. Use when working with PDF documents or when the user mentions PDFs, forms, or document extraction.`
+- **反例（过于模糊，模型几乎不会主动触发）**：
+  `description: Helps with PDFs.（帮助处理 PDF 文件。）`
+- **正例（动作明确 + 场景触发词清晰）**：
+  `description: 从 PDF 文档中提取文本与表格、填写 PDF 表单并合并多份 PDF。当任务涉及处理 PDF 文档，或用户提及 PDF、表单填写、文档抽取时启用。（原文：Extracts text and tables from PDF files, fills PDF forms, and merges multiple PDFs. Use when working with PDF documents or when the user mentions PDFs, forms, or document extraction.）`

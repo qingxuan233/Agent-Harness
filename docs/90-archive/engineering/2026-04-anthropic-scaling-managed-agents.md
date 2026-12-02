@@ -1,4 +1,4 @@
-# 工程实践档案 · Anthropic: Scaling Managed Agents (大脑与手脚解耦)
+# 工程实践档案 · Anthropic：规模化托管智能体——将「决策大脑」与「执行手脚」彻底解耦
 
 > 来源：[Anthropic Engineering: Scaling Managed Agents: Decoupling the brain from the hands](https://www.anthropic.com/engineering/managed-agents)
 > 作者：Lance Martin, Gabe Cemaj, Michael Cohen ｜ 日期：2026-04-08 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案

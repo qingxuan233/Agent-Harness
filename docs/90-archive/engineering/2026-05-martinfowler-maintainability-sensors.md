@@ -1,4 +1,4 @@
-# 工程实践档案 · Martin Fowler 专栏: Maintainability Sensors 实战与工具链
+# 工程实践档案 · Martin Fowler 专栏：面向编码智能体的可维护性传感器实战与工具链
 
 > 来源：[Birgitta Böckeler: Maintainability sensors for coding agents (2026-05-27)](https://martinfowler.com/articles/sensors-for-coding-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案

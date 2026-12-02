@@ -1,30 +1,30 @@
-# 开源规范档案 · GitHub Spec Kit (SDD 规范驱动开发工具包)
+# 开源规范档案 · GitHub Spec Kit（规范驱动开发工具包 SDD）
 
 > 来源：[github/spec-kit](https://github.com/github/spec-kit)
-> 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手 GitHub README 整理）
+> 归档日期：2026-12-02 ｜ 状态：只读参考档案（基于一手 GitHub README 严谨汉化）
 
 ---
 
 ## 1. 核心定位与三类独立工作流入口
 
-GitHub Spec Kit 是一套跨 Agent 工具链（Copilot / Claude Code / Codex / Cursor 等）的开源流程框架，将软件工程拆分为三类独立可组合的入口：
+GitHub Spec Kit 是一套跨 AI 编码工具链（Copilot / Claude Code / Codex / Cursor 等）的开源规范驱动工程工具集，将研发活动划分为三类可独立启用的标准工作流：
 
-1. **Spec-Driven Development（SDD，特性开发）**：
-   - `/speckit-constitution`：建立项目级「宪法」（代码质量、测试、可维护性不可妥协原则，每项目一次）；
-   - `/speckit-specify`：只定义 **WHAT 与 WHY**（需求与目标结果，**严禁混入技术选型 HOW**），含糊处强制标 `[NEEDS CLARIFICATION]` 禁脑补；
-   - `/speckit-plan`：结合技术栈与架构约束制定实现方案；
-   - `/speckit-tasks`：拆解为细粒度可执行任务清单（可并行任务标 `[P]`）；
-   - `/speckit-implement` 与 `/speckit-converge`：交替执行实现与收敛检查，直至报告 `Converged`。
-2. **Bug Fixing（缺陷修复扩展）**：
-   - `/speckit-bug-assess` → `/speckit-bug-fix` → `/speckit-bug-test`；
-   - 诊断与验证报告写入 `.specify/bugs/<slug>/`，终局裁决严格三态：`verified` / `partial` / `failed`（仅 `verified` 确认修复）。
-3. **Idea Assessment（立项评估扩展）**：
-   - `intake → research → define → shape → decide`，产物写入 `.specify/assessments/<slug>/`，输出 `go` / `needs-clarification` / `kill`（有证据地及时止损也是高价值成果）。
+1. **规范驱动开发（Spec-Driven Development, SDD，用于新特性开发）**：
+   - `/speckit-constitution`（项目宪法）：确立全项目在代码质量、测试与可维护性上的不可妥协原则（每个项目建立一次）；
+   - `/speckit-specify`（需求规格）：仅定义 **做什么（WHAT）与为什么（WHY）**，**严禁提前混入技术选型（HOW）**；任何需求含糊处强制标 `[NEEDS CLARIFICATION（待澄清）]`，严禁模型静默猜测；
+   - `/speckit-plan`（技术方案）：结合具体技术栈与架构约束制定实现蓝图；
+   - `/speckit-tasks`（任务拆解）：拆分为细粒度可执行任务列表，可并行项标记 `[P]`；
+   - `/speckit-implement` 与 `/speckit-converge`（实现与收敛验证）：交替执行编码实现与一致性收敛检查，直至输出 `Converged（已收敛）`。
+2. **缺陷修复扩展流（Bug Fixing）**：
+   - `/speckit-bug-assess`（根因评估）→ `/speckit-bug-fix`（定点修复）→ `/speckit-bug-test`（回归验证）；
+   - 诊断报告落盘于 `.specify/bugs/<slug>/`，终局判定严格三态：`verified（已验证修复）`、`partial（部分通过）`、`failed（失败）`——仅 `verified` 允许结项。
+3. **创意与可行性评估流（Idea Assessment）**：
+   - 依次执行 `intake（需求收集）→ research（调研）→ define（定义）→ shape（方案塑形）→ decide（立项裁决）`，最终输出三态结论：`go（立项推进）`、`needs-clarification（需补充澄清）`、`kill（终止止损）`。有证据地及时止损同样被视为高价值成果。
 
 ---
 
 ## 2. 扩展性与企业级机制原语
 
-- **Presets & Overlays**：在不 fork 上游工作流的前提下，通过 Preset 强制注入组织/合规标准，或通过项目本地 Override 覆写单个模板。
-- **Hooks & Runtime Events**：支持在 Spec Kit 命令执行前后挂接自定义门禁或外部工具链集成。
-- **Catalogs & Air-Gapped Support**：支持团队托管经过审计的私有组件目录，避免盲目运行未审查社区脚本。
+- **预设与覆写（Presets & Overlays）**：无需分叉（Fork）上游工作流，即可通过组织级 Preset 强制注入合规门禁，或利用项目本地 Override 覆写局部模板。
+- **运行时钩子（Hooks & Runtime Events）**：支持在工作流命令前后挂载自定义静态检查与外部系统联动。
+- **受审私有目录与离线支持（Catalogs & Air-Gapped Support）**：企业可搭建经过安全审计的内部扩展目录，防止盲目运行未经审查的社区脚本。

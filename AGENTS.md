@@ -1,22 +1,22 @@
 # AGENTS.md
 
-> 规范版本：v3.3 ｜ 更新：2026-12-02 ｜ 门禁：`node scripts/spec-check.mjs`
-> 定位：本仓库为**规范与可执行 Harness 工具仓（Agent-Harness）**；兼顾人类深度学习与 Agent 高效执行（[README.md](README.md)），本文件仅记录 Agent 运行所需的非显性硬约束。
+> 规范版本：v3.4 ｜ 更新：2026-12-02 ｜ 门禁：`node scripts/spec-check.mjs`
+> 定位：本仓库为**规范与可执行 Harness 工具仓（Agent-Harness）**；兼顾中文深度学习参考与智能体高效执行（[README.md](README.md)），本文件仅记录运行所需的非显性硬约束。
 
 ## 1. 权威顺序与阅读预算
 
-- **裁决顺序**：用户本轮指令 > 本文件 > `spec-check` 门禁 > `01~05` 规范分册 > `90-reference-and-templates.md` > `docs/90-archive/` 与历史快照（默认不读）。
-- **预算**：单任务主题文档 ≤3 份；修改文件前必须先读原文；编写 `01~05` 正文时须兼顾「人类可读（原理解析+正反例）」与「Agent 可执行（清晰判据）」，且单篇严格 ≤300 行。
-- **压缩路由（高信噪比索引）**：`01:控制论与成本调度` | `02:ACI与Brain/Hands/Session解耦` | `03:微循环/Cognition克制/pass^k` | `04:风险矩阵与棘轮GC` | `05:Reflexion/ACE/A-Mem/DGM`。
+- **裁决顺序**：用户本轮指令 > 本文件 > `spec-check` 门禁 > `01~06` 规范分册 > `90-reference-and-templates.md` > `docs/90-archive/`（默认不读）。
+- **预算**：单任务主题文档 ≤3 份；修改文件前必须先读原文；编写文档须保持严谨学术中文，统一遵循 [06-glossary-and-terminology.md](06-glossary-and-terminology.md) 译名口径，且活跃规范单篇严格 ≤300 行。
+- **压缩路由**：`01:控制论与成本调度` | `02:ACI与三层解耦` | `03:微循环/协作克制/pass^k` | `04:三维审查与棘轮GC` | `05:Reflexion/ACE/A-Mem/DGM` | `06:中英学术术语表`。
 
 ## 2. 校验与工具命令（三态退出码）
 
 | 命令 | 作用 | 退出码契约 |
 |---|---|---|
-| `node scripts/spec-check.mjs` | 全仓门禁（命名/≤300行/<64KB/链接/路径卫生/版本/索引/SKILL/禁 emoji） | `0`=VERIFIED，`1`=FAILED，`3`=SKIPPED |
-| `node scripts/spec-check.test.mjs` | 门禁反例自测套件（验证违规必被拦截） | `0`=VERIFIED，`1`=FAILED |
-| `node scripts/playbook-curate.test.mjs` | ACE Playbook 增量策展引擎单元测试 | `0`=VERIFIED，`1`=FAILED |
-| `git status --short` | 核对工作区与 untracked 文件 | `0`=正常 |
+| `node scripts/spec-check.mjs` | 全仓门禁（命名/≤300行/<64KB/链接/路径卫生/版本/索引/SKILL/禁 emoji） | `0`=已验证通过，`1`=失败，`3`=已跳过 |
+| `node scripts/spec-check.test.mjs` | 门禁反例自测套件（验证违规必被拦截） | `0`=已验证通过，`1`=失败 |
+| `node scripts/playbook-curate.test.mjs` | ACE × A-Mem 策略策展引擎单元测试 | `0`=已验证通过，`1`=失败 |
+| `git status --short` | 核对工作区与未跟踪文件 | `0`=正常 |
 
 ## 3. 操作边界与硬性不变量
 
@@ -31,7 +31,7 @@
 ## 4. 机器可读契约
 
 ```yaml
-spec_version: "3.3"
+spec_version: "3.4"
 exit_codes: { 0: VERIFIED, 1: FAILED, 3: SKIPPED }
 limits:
   agents_md_warn_lines: 120

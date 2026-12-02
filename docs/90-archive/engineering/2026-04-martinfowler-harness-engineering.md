@@ -1,4 +1,4 @@
-# 工程实践档案 · Martin Fowler 专栏: Harness Engineering 与上下文工程体系
+# 工程实践档案 · Martin Fowler 专栏：驾驭工程（Harness Engineering）与编码智能体上下文体系
 
 > 来源：Birgitta Böckeler — [Harness engineering for coding agent users (2026-04-02)](https://martinfowler.com/articles/harness-engineering.html) ｜ [Context Engineering for Coding Agents (2026-02-05)](https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案

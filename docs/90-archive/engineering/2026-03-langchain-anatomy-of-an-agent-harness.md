@@ -1,4 +1,4 @@
-# 工程实践档案 · LangChain: The Anatomy of an Agent Harness
+# 工程实践档案 · LangChain：智能体驾驭框架（Agent Harness）的解剖学拆解
 
 > 来源：[LangChain Blog: The Anatomy of an Agent Harness](https://blog.langchain.com/the-anatomy-of-an-agent-harness/)
 > 作者：Vivek Trivedy ｜ 日期：2026-03-10 ｜ 归档日期：2026-12-02 ｜ 状态：只读参考档案

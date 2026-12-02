@@ -1,4 +1,4 @@
-# 工程实践档案 · Martin Fowler 专栏: AI 审查风险矩阵 (To Vibe or Not to Vibe)
+# 工程实践档案 · Martin Fowler 专栏：放手生成还是严格审查？AI 代码审查三维风险矩阵
 
 > 来源：[Birgitta Böckeler: To vibe or not to vibe (2025-09-23)](https://martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-to-vibe.html)
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案

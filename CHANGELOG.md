@@ -6,6 +6,18 @@
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-02
+
+### Added
+
+- 新增 [06-glossary-and-terminology.md](06-glossary-and-terminology.md)《中英核心术语表与学术译名规范》，系统规范 40+ 个控制论、上下文工程、稳定性度量与自演进术语的严谨中文译名与学术定义。
+
+### Changed
+
+- 全面推进全仓严谨学术级汉化：升级 [README.md](README.md)、[AGENTS.md](AGENTS.md)、[01~05 规范分册](01-harness-architecture.md)、[90-reference-and-templates.md](90-reference-and-templates.md) 及 [docs/90-archive/README.md](docs/90-archive/README.md) 下全部档案的中文译文、模板占位符与学术表达，保留英文原词括注以利溯源。
+
+- **验证**：`node scripts/spec-check.mjs`（exit 0）、`node scripts/spec-check.test.mjs`（11/11, exit 0）与 `node scripts/playbook-curate.test.mjs`（6/6, exit 0）。
+
 ## [3.3.1] - 2026-12-02
 
 ### Removed

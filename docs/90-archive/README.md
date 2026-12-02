@@ -1,9 +1,9 @@
-# 知识档案库总索引（Papers / Engineering / Specs）
+# 知识档案库总索引（前沿论文 / 一线工程 / 开源规范，全汉化版）
 
 > 归档日期：2026-12-02 ｜ 状态：只读参考档案库（默认不加载至常规编码会话上下文，按需检索查阅）
-> 上级索引：[README.md](../../README.md) ｜ 文献出处总表：[90-reference-and-templates.md](../../90-reference-and-templates.md)
+> 上级索引：[README.md](../../README.md) ｜ 术语基准：[06-glossary-and-terminology.md](../../06-glossary-and-terminology.md) ｜ 文献出处总表：[90-reference-and-templates.md](../../90-reference-and-templates.md)
 
-本归档库将本规范所依据的 **17 篇前沿学术论文档案（16 篇单篇 + 1 份综合导图）、14 篇一线工程团队实战报告、11 份开源规范与协议标准原件**（共 42 份一手档案）完整沉淀至本地仓库，支持人类深度学习与 Agent 离线迭代框架。
+本归档库将本规范所依据的 **17 篇前沿学术论文档案、14 篇一线工程团队实战报告、11 份开源规范与协议标准原件**（共 42 份一手档案）全部以严谨学术中文整理并沉淀至本地仓库，消除外语阅读壁垒，支持人类深度学习与智能体离线迭代参考。
 
 ---
 

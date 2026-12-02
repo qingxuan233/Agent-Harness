@@ -57,7 +57,6 @@ node scripts/playbook-curate.test.mjs # ACE Playbook 增量策展单测
 | [05-agent-evolution-and-playbook.md](05-agent-evolution-and-playbook.md) | **自我迭代与前沿跟踪**：Reflexion/ACE/DGM 三尺度演进与技术雷达闭环 | 迭代框架与持续跟踪前沿 |
 | [90-reference-and-templates.md](90-reference-and-templates.md) | **模板与文献库**：A1~A6 模板、版本迁移映射与一手文献索引 | 复制模板与文献溯源 |
 | [docs/90-archive/README.md](docs/90-archive/README.md) | **本地知识档案库**（42 份）：17 篇论文/导图 + 14 篇一线工程 + 11 份开源规范协议 | 深度学习、离线查阅与下轮迭代 |
-| [2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md) | **v1.0 初始调研底稿**：早期 5 项目与 12 开源调研原始记录（只读快照） | 仅历史审计溯源 |
 | [scripts/spec-check.mjs](scripts/spec-check.mjs) | **全仓门禁脚本**（配 [反例测试](scripts/spec-check.test.mjs)） | 提交前与 CI 自动运行 |
 | [scripts/playbook-curate.mjs](scripts/playbook-curate.mjs) | **ACE Playbook 策展引擎**（配 [单元测试](scripts/playbook-curate.test.mjs)） | 增量合并、检索与退役 |
 

@@ -6,6 +6,14 @@
 
 ## [Unreleased]
 
+## [3.3.1] - 2026-12-02
+
+### Removed
+
+- 移除已被 [docs/90-archive/README.md](docs/90-archive/README.md) 42 份一手文献库全面替代的早期调研底稿 `2026-11-13-initial-research-notes.md`，同步清理全部引用并加入 [scripts/spec-check.mjs](scripts/spec-check.mjs) 退役文件名拦截表。
+
+- **验证**：`node scripts/spec-check.mjs`（exit 0）、`node scripts/spec-check.test.mjs`（11/11, exit 0）与 `node scripts/playbook-curate.test.mjs`（6/6, exit 0）。
+
 ## [3.3.0] - 2026-12-02
 
 ### Added

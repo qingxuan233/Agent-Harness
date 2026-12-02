@@ -43,6 +43,7 @@ const RETIRED_FILENAMES = new Set([
   '04-doc-governance-and-anti-drift.md',
   '04-delivery-and-evolution.md',
   '05-pitfalls-and-knowledge-loop.md',
+  '2026-11-13-initial-research-notes.md',
 ]);
 
 const KEBAB_MD_RE = /^(?:[0-9]{2}-[a-z0-9-]+|[0-9]{4}-[0-9]{2}-[0-9]{2}-[a-z0-9-]+|[a-z0-9]+(?:-[a-z0-9]+)*)\.md$/;

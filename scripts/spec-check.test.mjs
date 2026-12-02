@@ -85,8 +85,8 @@ const tests = [
         assert.ok(badRes.errors.some((e) => e.includes('[NAMING]') && e.includes('notes.md')));
       });
       withTempDir((dir) => {
-        fs.writeFileSync(path.join(dir, '2026-11-13-initial-research-notes.md'), '# Snapshot', 'utf8');
-        fs.appendFileSync(path.join(dir, 'README.md'), '\n- [snapshot](2026-11-13-initial-research-notes.md)\n');
+        fs.writeFileSync(path.join(dir, '2026-12-02-sample-research-notes.md'), '# Snapshot', 'utf8');
+        fs.appendFileSync(path.join(dir, 'README.md'), '\n- [snapshot](2026-12-02-sample-research-notes.md)\n');
         const okRes = runChecks(dir);
         assert.equal(okRes.exitCode, 0, `Expected snapshot to pass, got: ${okRes.errors.join('; ')}`);
       });

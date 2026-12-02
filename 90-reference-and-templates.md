@@ -129,4 +129,4 @@
 - **Kief Morris — Humans ON the Loop (2026-03)**：[本地档案](docs/90-archive/engineering/2026-03-martinfowler-humans-and-agents.md) ｜ **Naresh Jain — Cost Economics (2026-10)**：[本地档案](docs/90-archive/engineering/2026-10-martinfowler-are-harnesses-worth-the-cost.md)
 - **Anthropic 三部曲**：[本地合辑](docs/90-archive/engineering/2025-anthropic-agent-harnesses-and-context.md) ｜ **Claude Code 2026 最佳实践**：[本地档案](docs/90-archive/specs/claude-code-best-practices.md)
 - **12-Factor Agents / Spec Kit / AGENTS.md / Cline / Cursor / Keep a Changelog / Diátaxis / ADR**：见 [docs/90-archive/README.md](docs/90-archive/README.md) 第 3 节全部原件档案。
-- **本地五项目初始调研底稿**：[2026-11-13-initial-research-notes.md](2026-11-13-initial-research-notes.md)（只读快照，含 `[P1-FC]`、`[P2-ERP-R]`、`[P3-haydn]`、`[P4-QX]`、`[P5-ERP-S]` 原始实证）。
+- **早期本地项目经验溯源**：`[P1-FC]`、`[P2-ERP-R]`、`[P3-haydn]`、`[P4-QX]`、`[P5-ERP-S]` 初始调研底稿已随 v3.3.1 退役移除（核心机制已全数升级并沉淀至正文与 [docs/90-archive/README.md](docs/90-archive/README.md)）。
